@@ -163,4 +163,39 @@
       });
     });
   }
+
+  // Facility Photo Lightbox
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxTitle = document.getElementById("lightboxTitle");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const lightboxTriggers = document.querySelectorAll("[data-lightbox-src]");
+
+  if (lightbox && lightboxImg && lightboxTitle) {
+    lightboxTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const src = trigger.getAttribute("data-lightbox-src") || "";
+        const title = trigger.getAttribute("data-lightbox-title") || "Pratinjau Fasilitas";
+        const thumbImg = trigger.querySelector("img");
+
+        lightboxImg.src = src;
+        lightboxImg.alt = thumbImg ? thumbImg.alt : title;
+        lightboxTitle.textContent = title;
+
+        if (typeof lightbox.showModal === "function") {
+          lightbox.showModal();
+        }
+      });
+    });
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", () => lightbox.close());
+    }
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        lightbox.close();
+      }
+    });
+  }
 })();
