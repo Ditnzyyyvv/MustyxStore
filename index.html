@@ -154,6 +154,10 @@
               <dd>Semua Model Tersedia</dd>
             </div>
             <div class="spec-row">
+              <dt>Reset Limit Gemini Pro</dt>
+              <dd class="tabular">100% Tiap 5 Jam (Awet)</dd>
+            </div>
+            <div class="spec-row">
               <dt>Kuota Google Flow</dt>
               <dd class="tabular">1.000 Tokens</dd>
             </div>
@@ -873,6 +877,7 @@
         <a href="#harga">Daftar Harga</a>
         <a href="#pembayaran">Pembayaran</a>
         <a href="#aturan">Aturan Pembeli</a>
+        <button type="button" class="footer-link-btn" id="reopenNoticeBtn">Info Family Invite</button>
         <a href="https://x.com/Mustyx029" target="_blank" rel="noopener noreferrer">X (@Mustyx029)</a>
       </div>
     </div>
@@ -882,6 +887,132 @@
       <p>Pembayaran resmi via <strong>QRIS / DANA 089531430504</strong> · Konfirmasi hanya ke X <strong>@Mustyx029</strong>.</p>
     </div>
   </footer>
+
+  <!-- Pop-up Full Layar: Pemberitahuan Penting Sistem Family Invite -->
+  <div
+    class="welcome-overlay"
+    id="welcomeNotice"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcomeNoticeTitle"
+    aria-describedby="welcomeNoticeDesc"
+  >
+    <div class="welcome-backdrop" aria-hidden="true"></div>
+    <div class="welcome-dialog" tabindex="-1" id="welcomeDialog">
+      <div class="welcome-header">
+        <div class="welcome-brand-row">
+          <span class="brand-mark brand-mark-sm" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M4 18V6L12 13L20 6V18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M12 13V19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="welcome-brand-name">MustyxStore · Pemberitahuan Wajib</span>
+        </div>
+        <h2 id="welcomeNoticeTitle">Pahami Cara Kerja Family Invite Sebelum Membeli</h2>
+        <p id="welcomeNoticeDesc" class="welcome-intro">
+          Mohon luangkan waktu sejenak untuk membaca informasi penting berikut agar tidak terjadi
+          kesalahpahaman mengenai sistem layanan yang Anda pesan.
+        </p>
+      </div>
+
+      <div class="welcome-points">
+        <div class="welcome-point">
+          <div class="welcome-point-icon is-info" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <div class="welcome-point-body">
+            <h3>Akses via Undangan (Invite) Pemilik Akun</h3>
+            <p>
+              Layanan ini menggunakan sistem <strong>Google Family Link / Family Invite</strong>,
+              di mana alamat email Google Anda akan <strong>diundang langsung oleh Pemilik Akun</strong>
+              untuk bergabung ke grup Family — bukan akun private terpisah.
+            </p>
+          </div>
+        </div>
+
+        <div class="welcome-point is-warning">
+          <div class="welcome-point-icon is-warn" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+              <path d="M12 9v4" />
+              <path d="M12 17h.01" />
+            </svg>
+          </div>
+          <div class="welcome-point-body">
+            <h3>Kekurangan: Kuota Token Terbagi Bersama Anggota Lain</h3>
+            <p>
+              Karena bergabung dalam satu grup Family yang sama, <strong>kuota Token (seperti Google Flow)
+              bersifat terbagi (<em>shared</em>) dengan anggota lain</strong> di dalam grup tersebut.
+              Harap pertimbangkan hal ini secara matang terlebih dahulu sebelum memutuskan membeli.
+            </p>
+          </div>
+        </div>
+
+        <div class="welcome-point is-highlight">
+          <div class="welcome-point-icon is-boost" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <path d="M21 3v6h-6" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </div>
+          <div class="welcome-point-body">
+            <div class="welcome-point-title-row">
+              <h3>Kabar Baiknya: Gemini Pro Reset 100% Setiap 5 Jam &amp; Awet</h3>
+              <span class="boost-badge tabular">100% / 5 Jam</span>
+            </div>
+            <p>
+              Tidak perlu khawatir cepat habis — akses <strong>Gemini Pro memiliki siklus reset limit
+              otomatis 100% penuh setiap 5 jam</strong>, sehingga kuota cepat pulih kembali, sangat
+              lega, dan <strong>jauh lebih awet</strong> untuk dipakai produktif seharian.
+            </p>
+          </div>
+        </div>
+
+        <div class="welcome-point is-guarantee">
+          <div class="welcome-point-icon is-success" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <div class="welcome-point-body">
+            <h3>Tetap Dilindungi Full Garansi 100%</h3>
+            <p>
+              Meskipun menggunakan sistem Family Invite, seluruh pembelian di MustyxStore mendapatkan
+              <strong>Garansi Penuh 100%</strong> selama masa aktif berjalan, selama pembeli mematuhi
+              seluruh Ketentuan &amp; Aturan Pembeli.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="welcome-footer">
+        <label class="welcome-check" id="welcomeCheckLabel">
+          <input type="checkbox" id="welcomeAckCheckbox" />
+          <span>
+            Saya sudah membaca dan memahami bahwa layanan ini berbasis <strong>Family Invite dari
+            Pemilik Akun</strong>, kuota <strong>Token terbagi bersama anggota lain</strong>, serta
+            mendapatkan <strong>Full Garansi 100%</strong>.
+          </span>
+        </label>
+
+        <button type="button" class="btn btn-primary btn-lg btn-block" id="welcomeAcceptBtn" disabled>
+          <span>Saya Paham &amp; Masuk ke MustyxStore</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Lightbox Pratinjau Foto Fasilitas -->
   <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle">

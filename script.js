@@ -292,4 +292,60 @@
       }
     });
   }
+
+  // Full-Screen Welcome Disclosure (Family Invite Education)
+  const welcomeNotice = document.getElementById("welcomeNotice");
+  const welcomeDialog = document.getElementById("welcomeDialog");
+  const welcomeCheckLabel = document.getElementById("welcomeCheckLabel");
+  const welcomeAckCheckbox = document.getElementById("welcomeAckCheckbox");
+  const welcomeAcceptBtn = document.getElementById("welcomeAcceptBtn");
+  const reopenNoticeBtn = document.getElementById("reopenNoticeBtn");
+
+  function openWelcomeNotice() {
+    if (!welcomeNotice) return;
+    welcomeNotice.hidden = false;
+    document.body.classList.add("is-modal-open");
+    if (welcomeAckCheckbox) {
+      welcomeAckCheckbox.checked = false;
+    }
+    if (welcomeCheckLabel) {
+      welcomeCheckLabel.classList.remove("is-checked");
+    }
+    if (welcomeAcceptBtn) {
+      welcomeAcceptBtn.disabled = true;
+    }
+    if (welcomeDialog) {
+      welcomeDialog.focus();
+    }
+  }
+
+  function closeWelcomeNotice() {
+    if (!welcomeNotice) return;
+    welcomeNotice.hidden = true;
+    document.body.classList.remove("is-modal-open");
+  }
+
+  if (welcomeNotice) {
+    // Show immediately on website entry
+    openWelcomeNotice();
+
+    if (welcomeAckCheckbox && welcomeAcceptBtn) {
+      welcomeAckCheckbox.addEventListener("change", () => {
+        const isChecked = welcomeAckCheckbox.checked;
+        welcomeAcceptBtn.disabled = !isChecked;
+        if (welcomeCheckLabel) {
+          welcomeCheckLabel.classList.toggle("is-checked", isChecked);
+        }
+      });
+
+      welcomeAcceptBtn.addEventListener("click", () => {
+        if (!welcomeAckCheckbox.checked) return;
+        closeWelcomeNotice();
+      });
+    }
+
+    if (reopenNoticeBtn) {
+      reopenNoticeBtn.addEventListener("click", openWelcomeNotice);
+    }
+  }
 })();
