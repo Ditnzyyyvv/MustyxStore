@@ -301,6 +301,76 @@
   const welcomeAcceptBtn = document.getElementById("welcomeAcceptBtn");
   const reopenNoticeBtn = document.getElementById("reopenNoticeBtn");
 
+  // Stickman 5-Hour Reset Story Controller
+  const resetStory = document.getElementById("resetStory");
+  const storyStageBtn = document.getElementById("storyStageBtn");
+  const storyClock = document.getElementById("storyClock");
+  const storyQuota = document.getElementById("storyQuota");
+  const storyEmojiMain = document.getElementById("storyEmojiMain");
+  const storyEmojiSide = document.getElementById("storyEmojiSide");
+  const storyEmojiBurst = document.getElementById("storyEmojiBurst");
+  const storyTapHint = document.getElementById("storyTapHint");
+  const storyCaption = document.getElementById("storyCaption");
+
+  let storyLoopTimer = null;
+  let storyPhase = "confused";
+
+  function applyStoryPhase(phase) {
+    if (!resetStory) return;
+    storyPhase = phase;
+    resetStory.setAttribute("data-phase", phase);
+
+    if (phase === "confused") {
+      if (storyClock) storyClock.textContent = "⏳ 04:58 / 05:00";
+      if (storyQuota) storyQuota.textContent = "15%";
+      if (storyEmojiMain) storyEmojiMain.textContent = "😵‍💫";
+      if (storyEmojiSide) storyEmojiSide.textContent = "🤔";
+      if (storyEmojiBurst) storyEmojiBurst.textContent = "⏳";
+      if (storyTapHint) storyTapHint.textContent = "Klik untuk percepat ke 5 jam";
+      if (storyCaption) {
+        storyCaption.innerHTML =
+          "<strong>Lagi nugas &amp; bingung:</strong> Kuota mulai menipis saat tugas menumpuk, tinggal menunggu siklus 5 jam...";
+      }
+    } else {
+      if (storyClock) storyClock.textContent = "⚡ 05:00 · RESET 100%";
+      if (storyQuota) storyQuota.textContent = "100%";
+      if (storyEmojiMain) storyEmojiMain.textContent = "🥳";
+      if (storyEmojiSide) storyEmojiSide.textContent = "🚀";
+      if (storyEmojiBurst) storyEmojiBurst.textContent = "✨";
+      if (storyTapHint) storyTapHint.textContent = "Klik untuk ulang animasi";
+      if (storyCaption) {
+        storyCaption.innerHTML =
+          "<strong>Tiba-tiba sudah 5 jam — kembali happy!</strong> Limit Gemini Pro langsung reset penuh 100%, lanjut nugas lagi dengan lega dan awet.";
+      }
+    }
+  }
+
+  function startStoryLoop() {
+    stopStoryLoop();
+    applyStoryPhase("confused");
+    storyLoopTimer = window.setInterval(() => {
+      applyStoryPhase(storyPhase === "confused" ? "happy" : "confused");
+    }, 3400);
+  }
+
+  function stopStoryLoop() {
+    if (storyLoopTimer !== null) {
+      window.clearInterval(storyLoopTimer);
+      storyLoopTimer = null;
+    }
+  }
+
+  if (storyStageBtn && resetStory) {
+    storyStageBtn.addEventListener("click", () => {
+      const nextPhase = storyPhase === "confused" ? "happy" : "confused";
+      stopStoryLoop();
+      applyStoryPhase(nextPhase);
+      storyLoopTimer = window.setInterval(() => {
+        applyStoryPhase(storyPhase === "confused" ? "happy" : "confused");
+      }, 3800);
+    });
+  }
+
   function openWelcomeNotice() {
     if (!welcomeNotice) return;
     welcomeNotice.hidden = false;
@@ -314,6 +384,7 @@
     if (welcomeAcceptBtn) {
       welcomeAcceptBtn.disabled = true;
     }
+    startStoryLoop();
     if (welcomeDialog) {
       welcomeDialog.focus();
     }
@@ -323,6 +394,7 @@
     if (!welcomeNotice) return;
     welcomeNotice.hidden = true;
     document.body.classList.remove("is-modal-open");
+    stopStoryLoop();
   }
 
   if (welcomeNotice) {

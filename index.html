@@ -972,6 +972,90 @@
               otomatis 100% penuh setiap 5 jam</strong>, sehingga kuota cepat pulih kembali, sangat
               lega, dan <strong>jauh lebih awet</strong> untuk dipakai produktif seharian.
             </p>
+
+            <!-- Mini Animasi Stickman & Emoji Interaktif -->
+            <div
+              class="reset-story"
+              id="resetStory"
+              data-phase="confused"
+              role="region"
+              aria-label="Ilustrasi animasi reset limit Gemini Pro setiap 5 jam"
+            >
+              <div class="story-topbar">
+                <span class="story-clock tabular" id="storyClock">⏱️ 04:58 / 05:00</span>
+                <div class="story-meter" aria-hidden="true">
+                  <div class="story-meter-fill" id="storyMeterFill"></div>
+                </div>
+                <span class="story-quota tabular" id="storyQuota">15%</span>
+              </div>
+
+              <button
+                type="button"
+                class="story-stage"
+                id="storyStageBtn"
+                aria-label="Klik untuk melihat perpindahan dari bingung saat nugas ke happy setelah reset 5 jam"
+              >
+                <!-- Floating Interactive Emojis -->
+                <span class="story-emoji emoji-main" id="storyEmojiMain" aria-hidden="true">😵‍💫</span>
+                <span class="story-emoji emoji-side" id="storyEmojiSide" aria-hidden="true">❓</span>
+                <span class="story-emoji emoji-burst" id="storyEmojiBurst" aria-hidden="true">✨</span>
+
+                <!-- Stickman di Depan Laptop -->
+                <svg class="stickman-svg" viewBox="0 0 220 108" fill="none" aria-hidden="true">
+                  <!-- Meja & Laptop -->
+                  <line x1="22" y1="92" x2="198" y2="92" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" />
+                  <!-- Laptop Base & Screen -->
+                  <path d="M126 92L134 64H172L164 92Z" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2.2" stroke-linejoin="round" />
+                  <line x1="114" y1="92" x2="176" y2="92" stroke="#1E3A8A" stroke-width="2.6" stroke-linecap="round" />
+                  <!-- Garis layar laptop -->
+                  <line class="screen-line" x1="140" y1="73" x2="162" y2="73" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" />
+                  <line class="screen-line" x1="138" y1="80" x2="156" y2="80" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" />
+
+                  <!-- Kursi -->
+                  <path d="M48 92V70H74V92" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <line x1="48" y1="52" x2="48" y2="70" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" />
+
+                  <!-- Stickman: Fase Bingung / Nugas -->
+                  <g class="stickman-pose pose-confused">
+                    <circle cx="72" cy="34" r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" />
+                    <!-- Mata & mulut bingung -->
+                    <circle cx="68.5" cy="32.5" r="1.2" fill="#0F172A" />
+                    <circle cx="75.5" cy="32.5" r="1.2" fill="#0F172A" />
+                    <path d="M68.5 39C70.5 37.2 73.5 37.2 75.5 39" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" />
+                    <!-- Badan agak membungkuk -->
+                    <path d="M71 45C68 55 67 63 68 70" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round" />
+                    <!-- Kaki duduk -->
+                    <path d="M68 70L88 73L92 92" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <!-- Tangan kiri garuk kepala (bingung) -->
+                    <path class="arm-scratch" d="M70 52L58 46L63 32" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                    <!-- Tangan kanan di keyboard -->
+                    <path d="M70 54L96 68L116 86" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+
+                  <!-- Stickman: Fase Happy (Reset 100% setelah 5 Jam!) -->
+                  <g class="stickman-pose pose-happy">
+                    <circle cx="72" cy="30" r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" />
+                    <!-- Mata ceria & senyum lebar -->
+                    <path d="M67.2 28.8C68 27.6 69.2 27.6 70 28.8" stroke="#0F172A" stroke-width="1.7" stroke-linecap="round" />
+                    <path d="M74 28.8C74.8 27.6 76 27.6 76.8 28.8" stroke="#0F172A" stroke-width="1.7" stroke-linecap="round" />
+                    <path d="M67.5 33.5C69.5 36.8 74.5 36.8 76.5 33.5" stroke="#0F766E" stroke-width="2" stroke-linecap="round" />
+                    <!-- Badan tegak semangat -->
+                    <line x1="72" y1="41" x2="70" y2="69" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round" />
+                    <!-- Kaki duduk -->
+                    <path d="M70 69L90 72L94 92" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <!-- Kedua tangan terangkat merayakan -->
+                    <path class="arm-cheer-left" d="M71 50L52 38L44 22" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path class="arm-cheer-right" d="M71 50L92 38L102 22" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+                </svg>
+
+                <span class="story-tap-hint" id="storyTapHint">Klik untuk coba reset 5 jam</span>
+              </button>
+
+              <p class="story-caption" id="storyCaption">
+                <strong>Lagi nugas &amp; bingung:</strong> Kuota terasa menipis saat deadline menumpuk...
+              </p>
+            </div>
           </div>
         </div>
 
