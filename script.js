@@ -1,5 +1,6 @@
 (() => {
   const X_PROFILE_URL = "https://x.com/Mustyx029";
+  const DANA_NUMBER = "089531430504";
 
   // State
   let selectedPlan = {
@@ -7,22 +8,38 @@
     duration: "3 Bulan",
     price: "Rp 45.000",
   };
+  let selectedMethod = "QRIS";
 
   // DOM Elements
   const planRows = document.querySelectorAll(".plan-row");
   const selectedPlanName = document.getElementById("selectedPlanName");
   const selectedPlanPrice = document.getElementById("selectedPlanPrice");
+  const payPlanName = document.getElementById("payPlanName");
+  const payPlanPrice = document.getElementById("payPlanPrice");
+  const danaAmountValue = document.getElementById("danaAmountValue");
+  const paymentSection = document.getElementById("pembayaran");
+  const paymentSummaryStrip = document.getElementById("paymentSummaryStrip");
+
   const rulesConsent = document.getElementById("rulesConsent");
   const consentLabel = document.getElementById("consentLabel");
   const consentError = document.getElementById("consentError");
+  const proceedPaymentBtn = document.getElementById("proceedPaymentBtn");
+
+  const copyDanaBtn = document.getElementById("copyDanaBtn");
+  const copyDanaLabel = document.getElementById("copyDanaLabel");
+  const copyAmountBtn = document.getElementById("copyAmountBtn");
+  const copyAmountLabel = document.getElementById("copyAmountLabel");
+  const methodChoices = document.querySelectorAll(".method-choice");
+
   const copyFormatBtn = document.getElementById("copyFormatBtn");
   const copyBtnLabel = document.getElementById("copyBtnLabel");
   const orderNowBtn = document.getElementById("orderNowBtn");
+
   const toast = document.getElementById("toast");
   const toastText = document.getElementById("toastText");
   const menuToggle = document.getElementById("menuToggle");
   const mobileNav = document.getElementById("mobileNav");
-  const mobileLinks = document.querySelectorAll(".mobile-link");
+  const mobileLinks = document.querySelectorAll(".mobile-link, .mobile-link-cta");
   const currentYear = document.getElementById("currentYear");
 
   let toastTimer = null;
@@ -31,13 +48,19 @@
     currentYear.textContent = String(new Date().getFullYear());
   }
 
+  function extractNumericAmount(priceText) {
+    return priceText.replace(/[^\d]/g, "");
+  }
+
   function buildOrderMessage() {
     return [
-      "Halo @Mustyx029, saya ingin memesan layanan MustyxStore:",
+      "Halo @Mustyx029, saya sudah melakukan pembayaran untuk layanan MustyxStore:",
       "",
       "Produk: Gemini Pro via Family Invite",
       `Paket: ${selectedPlan.category} — ${selectedPlan.duration} (${selectedPlan.price})`,
-      "Email Tujuan: [isi alamat email Google Anda]",
+      `Metode Pembayaran: ${selectedMethod}`,
+      "Email Google Tujuan: [isi alamat email Google Anda]",
+      "Bukti Pembayaran: [lampirkan tangkapan layar transfer / QRIS]",
       "",
       "Saya telah membaca dan menyetujui seluruh Ketentuan & Aturan Pembeli MustyxStore.",
     ].join("\n");
@@ -72,12 +95,20 @@
   }
 
   function updateOrderDisplay() {
-    if (selectedPlanName) {
-      selectedPlanName.textContent = `${selectedPlan.category} — ${selectedPlan.duration}`;
-    }
-    if (selectedPlanPrice) {
-      selectedPlanPrice.textContent = selectedPlan.price;
-    }
+    const planLabel = `${selectedPlan.category} — ${selectedPlan.duration}`;
+    if (selectedPlanName) selectedPlanName.textContent = planLabel;
+    if (selectedPlanPrice) selectedPlanPrice.textContent = selectedPlan.price;
+    if (payPlanName) payPlanName.textContent = planLabel;
+    if (payPlanPrice) payPlanPrice.textContent = selectedPlan.price;
+    if (danaAmountValue) danaAmountValue.textContent = selectedPlan.price;
+  }
+
+  function highlightPaymentStrip() {
+    if (!paymentSummaryStrip) return;
+    paymentSummaryStrip.classList.add("is-highlighted");
+    window.setTimeout(() => {
+      paymentSummaryStrip.classList.remove("is-highlighted");
+    }, 1800);
   }
 
   // Plan Selection
@@ -105,41 +136,98 @@
   if (rulesConsent) {
     rulesConsent.addEventListener("change", () => {
       if (rulesConsent.checked) {
-        consentError.hidden = true;
-        consentLabel.classList.remove("is-invalid");
+        if (consentError) consentError.hidden = true;
+        if (consentLabel) consentLabel.classList.remove("is-invalid");
       }
     });
   }
 
-  // Copy DM Format
-  if (copyFormatBtn) {
-    copyFormatBtn.addEventListener("click", async () => {
-      try {
-        await copyToClipboard(buildOrderMessage());
-        copyBtnLabel.textContent = "Format Tersalin";
-        showToast("Format DM tersalin. Siap ditempel ke DM @Mustyx029.");
-        window.setTimeout(() => {
-          copyBtnLabel.textContent = "Salin Format DM";
-        }, 2200);
-      } catch {
-        showToast("Silakan langsung kirim DM ke @Mustyx029 di X.");
-      }
-    });
-  }
-
-  // Order via DM X (@Mustyx029)
-  if (orderNowBtn) {
-    orderNowBtn.addEventListener("click", async () => {
+  // Proceed from Pricing -> Payment Section
+  if (proceedPaymentBtn) {
+    proceedPaymentBtn.addEventListener("click", () => {
       if (rulesConsent && !rulesConsent.checked) {
-        consentError.hidden = false;
-        consentLabel.classList.add("is-invalid");
+        if (consentError) consentError.hidden = false;
+        if (consentLabel) consentLabel.classList.add("is-invalid");
         rulesConsent.focus();
         return;
       }
 
+      if (paymentSection) {
+        paymentSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      highlightPaymentStrip();
+      showToast(`Silakan bayar ${selectedPlan.price} via QRIS atau DANA ${DANA_NUMBER}.`);
+    });
+  }
+
+  // Payment Method Choice (for DM confirmation template)
+  methodChoices.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      methodChoices.forEach((choice) => {
+        choice.classList.remove("is-active");
+        choice.setAttribute("aria-checked", "false");
+      });
+      btn.classList.add("is-active");
+      btn.setAttribute("aria-checked", "true");
+      selectedMethod = btn.dataset.payMethod || "QRIS";
+    });
+  });
+
+  // Copy DANA Number
+  if (copyDanaBtn) {
+    copyDanaBtn.addEventListener("click", async () => {
+      try {
+        await copyToClipboard(DANA_NUMBER);
+        if (copyDanaLabel) copyDanaLabel.textContent = "Nomor Tersalin";
+        showToast(`Nomor DANA ${DANA_NUMBER} berhasil disalin.`);
+        window.setTimeout(() => {
+          if (copyDanaLabel) copyDanaLabel.textContent = "Salin Nomor DANA";
+        }, 2200);
+      } catch {
+        showToast(`Nomor DANA tujuan: ${DANA_NUMBER}`);
+      }
+    });
+  }
+
+  // Copy Nominal Amount
+  if (copyAmountBtn) {
+    copyAmountBtn.addEventListener("click", async () => {
+      const numericAmount = extractNumericAmount(selectedPlan.price);
+      try {
+        await copyToClipboard(numericAmount);
+        if (copyAmountLabel) copyAmountLabel.textContent = "Nominal Tersalin";
+        showToast(`Nominal ${selectedPlan.price} (${numericAmount}) tersalin.`);
+        window.setTimeout(() => {
+          if (copyAmountLabel) copyAmountLabel.textContent = "Salin Nominal";
+        }, 2200);
+      } catch {
+        showToast(`Nominal pembayaran: ${selectedPlan.price}`);
+      }
+    });
+  }
+
+  // Copy DM Confirmation Format
+  if (copyFormatBtn) {
+    copyFormatBtn.addEventListener("click", async () => {
       try {
         await copyToClipboard(buildOrderMessage());
-        showToast("Format pesanan tersalin. Membuka X @Mustyx029...");
+        if (copyBtnLabel) copyBtnLabel.textContent = "Format Tersalin";
+        showToast("Format konfirmasi tersalin. Siap ditempel ke DM @Mustyx029.");
+        window.setTimeout(() => {
+          if (copyBtnLabel) copyBtnLabel.textContent = "Salin Format DM";
+        }, 2200);
+      } catch {
+        showToast("Silakan kirim bukti pembayaran ke DM @Mustyx029 di X.");
+      }
+    });
+  }
+
+  // Confirm Payment via DM X (@Mustyx029)
+  if (orderNowBtn) {
+    orderNowBtn.addEventListener("click", async () => {
+      try {
+        await copyToClipboard(buildOrderMessage());
+        showToast("Format konfirmasi tersalin. Membuka X @Mustyx029...");
       } catch {
         showToast("Membuka profil X @Mustyx029...");
       }
@@ -164,8 +252,9 @@
     });
   }
 
-  // Facility Photo Lightbox
+  // Photo & QRIS Lightbox
   const lightbox = document.getElementById("lightbox");
+  const lightboxBody = lightbox ? lightbox.querySelector(".lightbox-body") : null;
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxTitle = document.getElementById("lightboxTitle");
   const lightboxClose = document.getElementById("lightboxClose");
@@ -175,12 +264,17 @@
     lightboxTriggers.forEach((trigger) => {
       trigger.addEventListener("click", () => {
         const src = trigger.getAttribute("data-lightbox-src") || "";
-        const title = trigger.getAttribute("data-lightbox-title") || "Pratinjau Fasilitas";
+        const title = trigger.getAttribute("data-lightbox-title") || "Pratinjau";
+        const theme = trigger.getAttribute("data-lightbox-theme") || "dark";
         const thumbImg = trigger.querySelector("img");
 
         lightboxImg.src = src;
         lightboxImg.alt = thumbImg ? thumbImg.alt : title;
         lightboxTitle.textContent = title;
+
+        if (lightboxBody) {
+          lightboxBody.classList.toggle("is-light", theme === "light");
+        }
 
         if (typeof lightbox.showModal === "function") {
           lightbox.showModal();

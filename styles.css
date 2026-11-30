@@ -792,6 +792,10 @@ button {
   justify-content: center;
 }
 
+.lightbox-body.is-light {
+  background-color: #FFFFFF;
+}
+
 .lightbox-body img {
   display: block;
   max-width: 100%;
@@ -1043,6 +1047,294 @@ button {
 }
 
 .order-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Pembayaran Resmi (QRIS & DANA)
+   ========================================================================== */
+.payment-summary-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  padding: 20px 26px;
+  background-color: var(--bg-ground);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  margin-bottom: 28px;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+.payment-summary-strip.is-highlighted {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.payment-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.payment-meta-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.payment-summary-item strong {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.payment-total {
+  color: var(--accent) !important;
+}
+
+.payment-summary-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.payment-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sheet);
+}
+
+.payment-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.payment-card-head h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.payment-card-head p {
+  margin-top: 6px;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.method-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-tinted);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.qris-frame {
+  margin-top: 22px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-ground);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.qris-trigger {
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: #FFFFFF;
+  cursor: zoom-in;
+  transition: transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.qris-trigger:hover {
+  transform: scale(1.015);
+  border-color: var(--border-strong);
+}
+
+.qris-trigger img {
+  display: block;
+  width: 228px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.payment-card-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.payment-card-actions .btn {
+  flex: 1;
+}
+
+/* DANA Account Box */
+.dana-account-box {
+  margin-top: 22px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.dana-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+.dana-number {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-primary);
+}
+
+.dana-raw {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--accent-ink);
+}
+
+.dana-actions {
+  margin-top: 18px;
+}
+
+.dana-details {
+  margin: 22px 0 0;
+  padding: 4px 0 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dana-detail-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 14.5px;
+}
+
+.dana-detail-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.dana-detail-row dt {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.dana-detail-row dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink-primary);
+  text-align: right;
+}
+
+/* Confirmation Bar (Move to DM X after Payment) */
+.confirm-bar {
+  margin-top: 28px;
+  padding: 26px 28px;
+  background-color: var(--bg-ground);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.confirm-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.confirm-copy h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.confirm-copy p {
+  margin-top: 8px;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  max-width: 60ch;
+}
+
+.method-selector {
+  margin-top: 16px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.method-choice {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.method-choice:hover {
+  border-color: var(--ink-muted);
+  color: var(--ink-primary);
+}
+
+.method-choice.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.confirm-actions {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1364,6 +1656,28 @@ button {
     flex: 1;
   }
 
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-summary-actions {
+    margin-left: 0;
+  }
+
+  .confirm-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .confirm-actions {
+    flex-wrap: wrap;
+  }
+
+  .confirm-actions .btn {
+    flex: 1;
+  }
+
   .rules-layout {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -1417,6 +1731,17 @@ button {
   }
 
   .order-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .payment-card,
+  .payment-summary-strip,
+  .confirm-bar {
+    padding: 20px 18px;
+  }
+
+  .confirm-actions {
     flex-direction: column;
     align-items: stretch;
   }

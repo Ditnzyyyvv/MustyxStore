@@ -32,21 +32,18 @@
       <nav class="site-nav" aria-label="Navigasi utama">
         <a href="#fasilitas">Fasilitas</a>
         <a href="#harga">Daftar Harga</a>
+        <a href="#pembayaran">Pembayaran</a>
         <a href="#aturan">Aturan Pembeli</a>
         <a href="#cara-order">Cara Order</a>
       </nav>
 
       <div class="header-actions">
-        <a
-          href="https://x.com/Mustyx029"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-dark btn-sm"
-        >
-          <svg class="icon-x" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        <a href="#pembayaran" class="btn btn-dark btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="14" x="2" y="5" rx="2" />
+            <line x1="2" x2="22" y1="10" y2="10" />
           </svg>
-          <span>DM @Mustyx029</span>
+          <span>Bayar &amp; Order</span>
         </a>
 
         <button
@@ -71,15 +68,11 @@
       <div class="container mobile-nav-inner">
         <a href="#fasilitas" class="mobile-link">Fasilitas Layanan</a>
         <a href="#harga" class="mobile-link">Daftar Harga</a>
+        <a href="#pembayaran" class="mobile-link">Pembayaran (QRIS / DANA)</a>
         <a href="#aturan" class="mobile-link">Aturan Pembeli</a>
         <a href="#cara-order" class="mobile-link">Cara Pemesanan</a>
-        <a
-          href="https://x.com/Mustyx029"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-primary btn-block"
-        >
-          Pesan via DM X (@Mustyx029)
+        <a href="#pembayaran" class="btn btn-primary btn-block mobile-link-cta">
+          Lanjut ke Pembayaran
         </a>
       </div>
     </div>
@@ -105,16 +98,12 @@
                 <path d="m13 6 6 6-6 6" />
               </svg>
             </a>
-            <a
-              href="https://x.com/Mustyx029"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-outline btn-lg"
-            >
-              <svg class="icon-x" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            <a href="#pembayaran" class="btn btn-outline btn-lg">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="14" x="2" y="5" rx="2" />
+                <line x1="2" x2="22" y1="10" y2="10" />
               </svg>
-              <span>Hubungi @Mustyx029</span>
+              <span>Metode Pembayaran</span>
             </a>
           </div>
 
@@ -187,7 +176,7 @@
           </dl>
 
           <div class="spec-sheet-footer">
-            <p class="spec-note">Pemesanan dilayani langsung via DM X <strong>@Mustyx029</strong>.</p>
+            <p class="spec-note">Bayar via <strong>QRIS / DANA</strong>, lalu konfirmasi ke <strong>@Mustyx029</strong>.</p>
             <a href="#aturan" class="text-link">Baca aturan pembeli</a>
           </div>
         </aside>
@@ -523,11 +512,196 @@
               </span>
             </label>
             <p class="consent-error" id="consentError" role="alert" hidden>
-              Mohon centang persetujuan Aturan Pembeli terlebih dahulu sebelum melanjutkan ke DM X.
+              Mohon centang persetujuan Aturan Pembeli terlebih dahulu sebelum melanjutkan ke pembayaran.
             </p>
           </div>
 
           <div class="order-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="proceedPaymentBtn">
+              <span>Lanjut ke Pembayaran</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pembayaran Resmi (QRIS & DANA) -->
+    <section class="section section-bordered" id="pembayaran">
+      <div class="container">
+        <div class="section-head">
+          <h2>Pembayaran Resmi</h2>
+          <p>
+            Selesaikan pembayaran terlebih dahulu melalui <strong>QRIS</strong> atau transfer
+            <strong>DANA</strong> sesuai nominal paket pilihan Anda, kemudian lanjutkan konfirmasi
+            bukti transfer melalui DM X <strong>@Mustyx029</strong>.
+          </p>
+        </div>
+
+        <!-- Ringkasan Tagihan Aktif -->
+        <div class="payment-summary-strip" id="paymentSummaryStrip">
+          <div class="payment-summary-item">
+            <span class="payment-meta-label">Paket Dipilih</span>
+            <strong id="payPlanName">Bulanan — 3 Bulan</strong>
+          </div>
+          <div class="payment-summary-item">
+            <span class="payment-meta-label">Total Pembayaran</span>
+            <strong id="payPlanPrice" class="payment-total tabular">Rp 45.000</strong>
+          </div>
+          <div class="payment-summary-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="copyAmountBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+              <span id="copyAmountLabel">Salin Nominal</span>
+            </button>
+            <a href="#harga" class="text-link">Ubah paket</a>
+          </div>
+        </div>
+
+        <!-- Pilihan Metode Pembayaran -->
+        <div class="payment-grid">
+          <!-- QRIS DANA Bisnis -->
+          <article class="payment-card">
+            <div class="payment-card-head">
+              <div>
+                <h3>QRIS DANA Bisnis</h3>
+                <p>Pindai menggunakan DANA, GoPay, OVO, ShopeePay, atau aplikasi Mobile Banking.</p>
+              </div>
+              <span class="method-pill">Instan</span>
+            </div>
+
+            <div class="qris-frame">
+              <button
+                type="button"
+                class="qris-trigger"
+                data-lightbox-src="assets/qris-dana.png"
+                data-lightbox-title="QRIS Resmi MustyxStore (DANA Bisnis)"
+                data-lightbox-theme="light"
+                aria-label="Perbesar kode QRIS MustyxStore"
+              >
+                <img
+                  src="assets/qris-dana.png"
+                  alt="Kode QRIS DANA Bisnis resmi untuk pembayaran MustyxStore"
+                  width="318"
+                  height="347"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+
+            <div class="payment-card-actions">
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-lightbox-src="assets/qris-dana.png"
+                data-lightbox-title="QRIS Resmi MustyxStore (DANA Bisnis)"
+                data-lightbox-theme="light"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                  <path d="M11 8v6" />
+                  <path d="M8 11h6" />
+                </svg>
+                <span>Perbesar QRIS</span>
+              </button>
+
+              <a
+                href="assets/qris-dana.png"
+                download="QRIS-MustyxStore.png"
+                class="btn btn-outline btn-sm"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
+                <span>Unduh QRIS</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Transfer DANA -->
+          <article class="payment-card payment-card-dana">
+            <div class="payment-card-head">
+              <div>
+                <h3>Transfer DANA</h3>
+                <p>Kirim langsung ke nomor DANA resmi MustyxStore sesuai nominal paket pilihan.</p>
+              </div>
+              <span class="method-pill">E-Wallet</span>
+            </div>
+
+            <div class="dana-account-box">
+              <span class="dana-label">Nomor DANA Tujuan</span>
+              <p class="dana-number tabular" id="danaNumberText">0895 3143 0504</p>
+              <p class="dana-raw tabular">Nomor tanpa spasi: <strong>089531430504</strong></p>
+
+              <div class="dana-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="copyDanaBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" />
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                  </svg>
+                  <span id="copyDanaLabel">Salin Nomor DANA</span>
+                </button>
+              </div>
+            </div>
+
+            <dl class="dana-details">
+              <div class="dana-detail-row">
+                <dt>Nominal Transfer</dt>
+                <dd id="danaAmountValue" class="tabular">Rp 45.000</dd>
+              </div>
+              <div class="dana-detail-row">
+                <dt>Konfirmasi Bukti</dt>
+                <dd>DM X @Mustyx029</dd>
+              </div>
+              <div class="dana-detail-row">
+                <dt>Catatan Penting</dt>
+                <dd>Simpan tangkapan layar bukti transfer</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+
+        <!-- Langkah Konfirmasi Setelah Bayar -->
+        <div class="confirm-bar" id="confirmBar">
+          <div class="confirm-copy">
+            <h3>Sudah menyelesaikan pembayaran?</h3>
+            <p>
+              Pilih metode yang Anda gunakan, lalu klik tombol di samping untuk menyalin format
+              konfirmasi dan langsung menuju DM X <strong>@Mustyx029</strong> sambil melampirkan
+              bukti transfer serta email Google Anda.
+            </p>
+
+            <div class="method-selector" role="radiogroup" aria-label="Pilih metode pembayaran yang digunakan">
+              <button
+                type="button"
+                class="method-choice is-active"
+                data-pay-method="QRIS"
+                role="radio"
+                aria-checked="true"
+              >
+                Bayar via QRIS
+              </button>
+              <button
+                type="button"
+                class="method-choice"
+                data-pay-method="DANA (089531430504)"
+                role="radio"
+                aria-checked="false"
+              >
+                Bayar via DANA
+              </button>
+            </div>
+          </div>
+
+          <div class="confirm-actions">
             <button type="button" class="btn btn-outline" id="copyFormatBtn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect width="14" height="14" x="8" y="8" rx="2" />
@@ -536,11 +710,11 @@
               <span id="copyBtnLabel">Salin Format DM</span>
             </button>
 
-            <button type="button" class="btn btn-primary btn-lg" id="orderNowBtn">
+            <button type="button" class="btn btn-dark btn-lg" id="orderNowBtn">
               <svg class="icon-x" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
               </svg>
-              <span>Order via DM @Mustyx029</span>
+              <span>Konfirmasi via DM @Mustyx029</span>
             </button>
           </div>
         </div>
@@ -548,7 +722,7 @@
     </section>
 
     <!-- Ketentuan & Aturan Pembeli -->
-    <section class="section section-bordered" id="aturan">
+    <section class="section section-tinted" id="aturan">
       <div class="container rules-layout">
         <div class="rules-intro">
           <h2>Ketentuan &amp; Aturan Pembeli</h2>
@@ -627,63 +801,59 @@
     </section>
 
     <!-- Cara Pemesanan -->
-    <section class="section section-tinted" id="cara-order">
+    <section class="section section-bordered" id="cara-order">
       <div class="container">
         <div class="section-head">
           <h2>Cara Pemesanan</h2>
-          <p>Proses cepat, transparan, dan langsung terhubung dengan admin resmi MustyxStore.</p>
+          <p>Alur transaksi cepat dan terstruktur: pilih paket, selesaikan pembayaran, lalu konfirmasi ke admin.</p>
         </div>
 
         <ol class="steps-grid">
           <li class="step-item">
             <div class="step-head">
               <span class="step-num tabular" aria-hidden="true">1</span>
-              <h3>Pilih Durasi Paket</h3>
+              <h3>Pilih Paket &amp; Setujui Aturan</h3>
             </div>
             <p>
-              Tentukan paket Eceran (1, 3, atau 7 hari) maupun Bulanan (1, 2, atau 3 bulan) pada
-              bagian Daftar Harga dan pastikan Anda telah memahami Aturan Pembeli.
+              Tentukan paket Eceran (1, 3, atau 7 hari) maupun Bulanan (1, 2, atau 3 bulan), lalu
+              pastikan Anda memahami dan menyetujui seluruh Ketentuan &amp; Aturan Pembeli.
             </p>
           </li>
 
           <li class="step-item">
             <div class="step-head">
               <span class="step-num tabular" aria-hidden="true">2</span>
-              <h3>Kirim DM ke @Mustyx029 di X</h3>
+              <h3>Bayar via QRIS atau DANA</h3>
             </div>
             <p>
-              Klik tombol Order untuk menyalin format pesanan otomatis dan langsung menuju profil X
-              resmi <strong>@Mustyx029</strong>, lalu kirim pesan beserta email tujuan Anda.
+              Lakukan pembayaran sesuai nominal paket melalui <strong>QRIS DANA Bisnis</strong> atau
+              transfer ke DANA <strong>089531430504</strong>, lalu simpan bukti pembayaran Anda.
             </p>
           </li>
 
           <li class="step-item">
             <div class="step-head">
               <span class="step-num tabular" aria-hidden="true">3</span>
-              <h3>Terima Family Invite &amp; Aktif</h3>
+              <h3>Konfirmasi ke DM @Mustyx029</h3>
             </div>
             <p>
-              Setelah pembayaran terkonfirmasi, undangan Google Family dikirim langsung ke email Anda.
-              Terima undangan dan seluruh fasilitas Gemini Pro langsung aktif digunakan.
+              Kirim bukti pembayaran beserta email Google tujuan ke DM X <strong>@Mustyx029</strong>.
+              Setelah diverifikasi, undangan Google Family segera dikirim dan layanan langsung aktif.
             </p>
           </li>
         </ol>
 
         <div class="direct-cta">
           <div class="direct-cta-copy">
-            <h3>Siap berlangganan atau ingin bertanya terlebih dahulu?</h3>
-            <p>Hubungi langsung admin MustyxStore melalui Direct Message X resmi kami.</p>
+            <h3>Siap menyelesaikan pesanan Anda?</h3>
+            <p>Lakukan pembayaran melalui QRIS atau DANA terlebih dahulu sebelum mengirim konfirmasi ke DM X.</p>
           </div>
-          <a
-            href="https://x.com/Mustyx029"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-dark btn-lg"
-          >
-            <svg class="icon-x" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          <a href="#pembayaran" class="btn btn-primary btn-lg">
+            <span>Menuju Pembayaran</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
             </svg>
-            <span>Buka X @Mustyx029</span>
           </a>
         </div>
       </div>
@@ -701,6 +871,7 @@
       <div class="footer-links">
         <a href="#fasilitas">Fasilitas</a>
         <a href="#harga">Daftar Harga</a>
+        <a href="#pembayaran">Pembayaran</a>
         <a href="#aturan">Aturan Pembeli</a>
         <a href="https://x.com/Mustyx029" target="_blank" rel="noopener noreferrer">X (@Mustyx029)</a>
       </div>
@@ -708,7 +879,7 @@
 
     <div class="container footer-bottom">
       <p>&copy; <span id="currentYear">2026</span> MustyxStore. Seluruh hak cipta dilindungi.</p>
-      <p>Pemesanan resmi hanya melalui akun X <strong>@Mustyx029</strong>.</p>
+      <p>Pembayaran resmi via <strong>QRIS / DANA 089531430504</strong> · Konfirmasi hanya ke X <strong>@Mustyx029</strong>.</p>
     </div>
   </footer>
 
