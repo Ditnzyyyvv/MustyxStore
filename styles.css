@@ -1277,6 +1277,124 @@ button {
   text-align: right;
 }
 
+/* Card Jam Operasional */
+.hours-card {
+  margin-top: 24px;
+  padding: 22px 26px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sheet);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.hours-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+.hours-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.hours-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hours-copy h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hours-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hours-status.is-open {
+  background-color: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-ink);
+}
+
+.hours-status.is-closed {
+  background-color: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-heading);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.hours-copy p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 58ch;
+}
+
+.hours-schedule {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-ground);
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.hours-schedule-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.hours-time {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: -0.02em;
+}
+
+.hours-sub {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent-ink);
+}
+
 /* Confirmation Bar (Move to DM X after Payment) */
 .confirm-bar {
   margin-top: 28px;
@@ -2217,6 +2335,17 @@ body.is-modal-open {
     margin-left: 0;
   }
 
+  .hours-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .hours-schedule {
+    align-items: flex-start;
+    text-align: left;
+  }
+
   .confirm-bar {
     flex-direction: column;
     align-items: stretch;
@@ -2290,6 +2419,7 @@ body.is-modal-open {
 
   .payment-card,
   .payment-summary-strip,
+  .hours-card,
   .confirm-bar {
     padding: 20px 18px;
   }

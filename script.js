@@ -48,6 +48,33 @@
     currentYear.textContent = String(new Date().getFullYear());
   }
 
+  // Live Store Operating Hours Status (08:00 - 23:00 WIB)
+  const storeStatusBadge = document.getElementById("storeStatusBadge");
+  const storeStatusText = document.getElementById("storeStatusText");
+
+  function updateStoreOperatingStatus() {
+    if (!storeStatusBadge || !storeStatusText) return;
+    try {
+      const wibHourStr = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        hour12: false,
+      }).format(new Date());
+      const wibHour = Number.parseInt(wibHourStr, 10);
+      const isOpen = wibHour >= 8 && wibHour < 23;
+
+      storeStatusBadge.classList.toggle("is-open", isOpen);
+      storeStatusBadge.classList.toggle("is-closed", !isOpen);
+      storeStatusText.textContent = isOpen ? "Sedang Buka" : "Di Luar Jam Operasional";
+    } catch {
+      storeStatusBadge.classList.add("is-open");
+      storeStatusText.textContent = "Buka 08:00 – 23:00 WIB";
+    }
+  }
+
+  updateStoreOperatingStatus();
+  window.setInterval(updateStoreOperatingStatus, 60000);
+
   function extractNumericAmount(priceText) {
     return priceText.replace(/[^\d]/g, "");
   }
