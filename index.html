@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MustyxStore — Gemini Pro via Family Invite</title>
   <meta name="description" content="Layanan langganan resmi Gemini Pro via Family Invite dari MustyxStore. Akses Antigravity semua model, Google Flow 1.000 Tokens, 5 TB Storage, dan Full Garansi." />
-  <meta name="theme-color" content="#080A14" />
+  <meta name="theme-color" content="#1D4ED8" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -71,6 +71,7 @@
         <a href="#pembayaran" class="mobile-link">Pembayaran (QRIS / DANA)</a>
         <a href="#aturan" class="mobile-link">Aturan Pembeli</a>
         <a href="#cara-order" class="mobile-link">Cara Pemesanan</a>
+        <a href="#tentang-penjual" class="mobile-link">Tentang Penjual</a>
         <a href="#pembayaran" class="btn btn-primary btn-block mobile-link-cta">
           Lanjut ke Pembayaran
         </a>
@@ -393,11 +394,11 @@
                 <span class="vs-price-sub">Paket 6 bln cuma Rp 15k/bln</span>
               </div>
 
-              <!-- Visual Emblem: Gemini Verified Shield -->
+              <!-- Visual Emblem: Verified Blue Shield -->
               <svg class="vs-mascot" viewBox="0 0 88 88" fill="none" aria-hidden="true">
-                <circle cx="44" cy="44" r="40" fill="#182044" />
-                <path d="M44 16L64 24.5V43C64 56.2 55.4 67.8 44 72C32.6 67.8 24 56.2 24 43V24.5L44 16Z" fill="#0F142C" stroke="#60A5FA" stroke-width="2.2" stroke-linejoin="round" />
-                <path d="M44 29C45 36.2 49.8 41 57 42C49.8 43 45 47.8 44 55C43 47.8 38.2 43 31 42C38.2 41 43 36.2 44 29Z" fill="#93C5FD" />
+                <circle cx="44" cy="44" r="40" fill="#DBEAFE" />
+                <path d="M44 16L64 24.5V43C64 56.2 55.4 67.8 44 72C32.6 67.8 24 56.2 24 43V24.5L44 16Z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.4" stroke-linejoin="round" />
+                <path d="M44 29C45 36.2 49.8 41 57 42C49.8 43 45 47.8 44 55C43 47.8 38.2 43 31 42C38.2 41 43 36.2 44 29Z" fill="#2563EB" />
                 <circle cx="64" cy="62" r="10" fill="#059669" />
                 <path d="M59.8 62.2L62.6 65L68.4 59.2" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -475,10 +476,10 @@
 
               <!-- Visual Emblem: Overpriced & Unclear Guarantee -->
               <svg class="vs-mascot" viewBox="0 0 88 88" fill="none" aria-hidden="true">
-                <circle cx="44" cy="44" r="40" fill="#2A1624" />
-                <rect x="22" y="26" width="44" height="36" rx="10" fill="#160F1B" stroke="#F87171" stroke-width="2.2" />
-                <path d="M34 39L44 49M44 39L34 49" stroke="#FCA5A5" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M51 40H57M51 48H55" stroke="#94A0C7" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="44" cy="44" r="40" fill="#FFE4E6" />
+                <rect x="22" y="26" width="44" height="36" rx="10" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.2" />
+                <path d="M34 39L44 49M44 39L34 49" stroke="#E11D48" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M51 40H57M51 48H55" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" />
                 <circle cx="64" cy="62" r="10" fill="#DC2626" />
                 <path d="M64 57.5V63" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
                 <circle cx="64" cy="66.5" r="1.2" fill="#FFFFFF" />
@@ -561,20 +562,23 @@
         <div class="section-head">
           <h2>Daftar Harga Resmi</h2>
           <p>
-            Pilih paket harian untuk kebutuhan singkat atau paket bulanan dengan nilai lebih hemat.
-            Klik salah satu paket di bawah untuk langsung menyiapkan format pemesanan.
+            Pilih paket di bawah ini — nominal tagihan otomatis menyesuaikan pada bagian
+            pembayaran QRIS &amp; DANA. Semua paket sudah termasuk <strong>Full Garansi 100%</strong>.
           </p>
         </div>
 
         <div class="pricing-columns">
-          <!-- Kolom Eceran -->
-          <div class="pricing-group">
-            <div class="pricing-group-head">
-              <h3>Paket Eceran</h3>
-              <p>Cocok untuk uji coba, proyek singkat, atau kebutuhan fleksibel.</p>
+          <!-- Kolom 1: Paket Eceran -->
+          <article class="pricing-card" aria-label="Paket Eceran">
+            <div class="pricing-card-head">
+              <div>
+                <h3>Paket Eceran</h3>
+                <p>Fleksibel untuk kebutuhan singkat atau coba layanan terlebih dahulu.</p>
+              </div>
+              <span class="pricing-pill">Harian</span>
             </div>
 
-            <div class="plan-list" role="radiogroup" aria-label="Pilihan Paket Eceran">
+            <div class="plan-list" role="radiogroup" aria-label="Pilihan durasi Paket Eceran">
               <button
                 type="button"
                 class="plan-row"
@@ -585,14 +589,15 @@
                 aria-checked="false"
                 role="radio"
               >
-                <span class="plan-radio" aria-hidden="true"></span>
-                <span class="plan-info">
-                  <span class="plan-name">1 Hari</span>
-                  <span class="plan-desc">Tarif standar harian · Akses 24 jam · Full Garansi</span>
+                <span class="plan-row-left">
+                  <span class="plan-radio" aria-hidden="true"></span>
+                  <span class="plan-info">
+                    <strong>1 Hari</strong>
+                    <small>Akses penuh 24 jam · Full Garansi</small>
+                  </span>
                 </span>
-                <span class="plan-price tabular">
-                  <strong>Rp 5.000</strong>
-                  <span class="plan-unit">5k</span>
+                <span class="plan-row-right tabular">
+                  <strong class="plan-price">Rp 5.000</strong>
                 </span>
               </button>
 
@@ -606,18 +611,16 @@
                 aria-checked="false"
                 role="radio"
               >
-                <span class="plan-radio" aria-hidden="true"></span>
-                <span class="plan-info">
-                  <span class="plan-name-wrap">
-                    <span class="plan-name">3 Hari</span>
-                    <span class="plan-save-tag tabular">Hemat Rp 7.000</span>
+                <span class="plan-row-left">
+                  <span class="plan-radio" aria-hidden="true"></span>
+                  <span class="plan-info">
+                    <strong>3 Hari <em class="save-badge">Hemat 7k</em></strong>
+                    <small>Normal Rp 15.000 · Full Garansi</small>
                   </span>
-                  <span class="plan-desc">Harga normal Rp 15.000 · Full Garansi</span>
                 </span>
-                <span class="plan-price tabular">
+                <span class="plan-row-right tabular">
                   <span class="plan-strike">Rp 15.000</span>
-                  <strong>Rp 8.000</strong>
-                  <span class="plan-unit">8k</span>
+                  <strong class="plan-price">Rp 8.000</strong>
                 </span>
               </button>
 
@@ -631,31 +634,32 @@
                 aria-checked="false"
                 role="radio"
               >
-                <span class="plan-radio" aria-hidden="true"></span>
-                <span class="plan-info">
-                  <span class="plan-name-wrap">
-                    <span class="plan-name">7 Hari</span>
-                    <span class="plan-save-tag tabular">Hemat Rp 20.000</span>
+                <span class="plan-row-left">
+                  <span class="plan-radio" aria-hidden="true"></span>
+                  <span class="plan-info">
+                    <strong>7 Hari <em class="save-badge">Hemat 20k</em></strong>
+                    <small>Normal Rp 35.000 · Full Garansi</small>
                   </span>
-                  <span class="plan-desc">Harga normal Rp 35.000 · Full Garansi</span>
                 </span>
-                <span class="plan-price tabular">
+                <span class="plan-row-right tabular">
                   <span class="plan-strike">Rp 35.000</span>
-                  <strong>Rp 15.000</strong>
-                  <span class="plan-unit">15k</span>
+                  <strong class="plan-price">Rp 15.000</strong>
                 </span>
               </button>
             </div>
-          </div>
+          </article>
 
-          <!-- Kolom Bulanan -->
-          <div class="pricing-group pricing-group-featured">
-            <div class="pricing-group-head">
-              <h3>Paket Bulanan</h3>
-              <p>Pilihan terbaik untuk penggunaan rutin — makin panjang durasi, makin besar penghematannya.</p>
+          <!-- Kolom 2: Paket Bulanan -->
+          <article class="pricing-card is-featured" aria-label="Paket Bulanan">
+            <div class="pricing-card-head">
+              <div>
+                <h3>Paket Bulanan</h3>
+                <p>Lebih hemat untuk penggunaan rutin harian hingga 6 bulan penuh.</p>
+              </div>
+              <span class="pricing-pill is-accent">Paling Hemat</span>
             </div>
 
-            <div class="plan-list" role="radiogroup" aria-label="Pilihan Paket Bulanan">
+            <div class="plan-list" role="radiogroup" aria-label="Pilihan durasi Paket Bulanan">
               <button
                 type="button"
                 class="plan-row"
@@ -666,14 +670,15 @@
                 aria-checked="false"
                 role="radio"
               >
-                <span class="plan-radio" aria-hidden="true"></span>
-                <span class="plan-info">
-                  <span class="plan-name">1 Bulan</span>
-                  <span class="plan-desc">Tarif standar bulanan · Aktif 30 hari · Full Garansi</span>
+                <span class="plan-row-left">
+                  <span class="plan-radio" aria-hidden="true"></span>
+                  <span class="plan-info">
+                    <strong>1 Bulan</strong>
+                    <small>Tarif standar 30 hari · Full Garansi</small>
+                  </span>
                 </span>
-                <span class="plan-price tabular">
-                  <strong>Rp 25.000</strong>
-                  <span class="plan-unit">25k</span>
+                <span class="plan-row-right tabular">
+                  <strong class="plan-price">Rp 25.000</strong>
                 </span>
               </button>
 
@@ -687,18 +692,16 @@
                 aria-checked="false"
                 role="radio"
               >
-                <span class="plan-radio" aria-hidden="true"></span>
-                <span class="plan-info">
-                  <span class="plan-name-wrap">
-                    <span class="plan-name">2 Bulan</span>
-                    <span class="plan-save-tag tabular">Hemat Rp 5.000</span>
+                <span class="plan-row-left">
+                  <span class="plan-radio" aria-hidden="true"></span>
+                  <span class="plan-info">
+                    <strong>2 Bulan <em class="save-badge">Hemat 5k</em></strong>
+                    <small>Normal Rp 50.000 · Rp 22,5k/bln</small>
                   </span>
-                  <span class="plan-desc">Normal Rp 50.000 (Rp 22.500/bln) · Full Garansi</span>
                 </span>
-                <span class="plan-price tabular">
+                <span class="plan-row-right tabular">
                   <span class="plan-strike">Rp 50.000</span>
-                  <strong>Rp 45.000</strong>
-                  <span class="plan-unit">45k</span>
+                  <strong class="plan-price">Rp 45.000</strong>
                 </span>
               </button>
 
@@ -712,18 +715,16 @@
                 aria-checked="false"
                 role="radio"
               >
-                <span class="plan-radio" aria-hidden="true"></span>
-                <span class="plan-info">
-                  <span class="plan-name-wrap">
-                    <span class="plan-name">3 Bulan</span>
-                    <span class="plan-save-tag tabular">Hemat Rp 10.000</span>
+                <span class="plan-row-left">
+                  <span class="plan-radio" aria-hidden="true"></span>
+                  <span class="plan-info">
+                    <strong>3 Bulan <em class="save-badge">Hemat 10k</em></strong>
+                    <small>Normal Rp 75.000 · Rp 21,6k/bln</small>
                   </span>
-                  <span class="plan-desc">Normal Rp 75.000 (setara Rp 21.600/bln) · Full Garansi</span>
                 </span>
-                <span class="plan-price tabular">
+                <span class="plan-row-right tabular">
                   <span class="plan-strike">Rp 75.000</span>
-                  <strong>Rp 65.000</strong>
-                  <span class="plan-unit">65k</span>
+                  <strong class="plan-price">Rp 65.000</strong>
                 </span>
               </button>
 
@@ -737,23 +738,20 @@
                 aria-checked="true"
                 role="radio"
               >
-                <span class="plan-radio" aria-hidden="true"></span>
-                <span class="plan-info">
-                  <span class="plan-name-wrap">
-                    <span class="plan-name">6 Bulan</span>
-                    <span class="plan-badge">Paling Hemat</span>
-                    <span class="plan-save-tag tabular">Hemat Rp 60.000</span>
+                <span class="plan-row-left">
+                  <span class="plan-radio" aria-hidden="true"></span>
+                  <span class="plan-info">
+                    <strong>6 Bulan <em class="save-badge is-best">Hemat 60k</em></strong>
+                    <small>Normal Rp 150.000 · Cuma Rp 15k/bln</small>
                   </span>
-                  <span class="plan-desc">Normal Rp 150.000 (Rp 15.000/bln) · Full Garansi</span>
                 </span>
-                <span class="plan-price tabular">
+                <span class="plan-row-right tabular">
                   <span class="plan-strike">Rp 150.000</span>
-                  <strong>Rp 90.000</strong>
-                  <span class="plan-unit">90k</span>
+                  <strong class="plan-price">Rp 90.000</strong>
                 </span>
               </button>
             </div>
-          </div>
+          </article>
         </div>
 
         <!-- Interactive Order Panel -->
@@ -1155,6 +1153,126 @@
         </div>
       </div>
     </section>
+
+    <!-- Tentang Penjual -->
+    <section class="section section-bordered" id="tentang-penjual">
+      <div class="container">
+        <div class="section-head">
+          <h2>Tentang Penjual</h2>
+          <p>
+            Kenali akun resmi pengelola MustyxStore agar Anda merasa tenang dan terhindar dari
+            akun tiruan saat melakukan konfirmasi pembayaran.
+          </p>
+        </div>
+
+        <div class="seller-grid">
+          <!-- Kiri: Tangkapan Layar Profil X Resmi -->
+          <figure class="seller-profile-card">
+            <button
+              type="button"
+              class="seller-photo-trigger"
+              data-lightbox-src="assets/profil-mustyx.jpg"
+              data-lightbox-title="Profil X Resmi Admin MustyxStore — Mustyx~ (@Mustyx029)"
+              aria-label="Perbesar tangkapan layar profil X resmi MustyxStore"
+            >
+              <img
+                src="assets/profil-mustyx.jpg"
+                alt="Tangkapan layar profil X resmi Mustyx~ (@Mustyx029) dengan bio Polymorphism, tautan mustyxstore.vercel.app, bergabung September 2023"
+                width="600"
+                height="441"
+                loading="lazy"
+              />
+              <span class="zoom-hint" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                  <path d="M11 8v6" />
+                  <path d="M8 11h6" />
+                </svg>
+                <span>Perbesar</span>
+              </span>
+            </button>
+            <figcaption class="seller-photo-caption">
+              <strong>Akun X Resmi: Mustyx~ (@Mustyx029)</strong>
+              <span>Pastikan nama, foto profil, dan username sesuai tangkapan layar di atas sebelum mengirim DM.</span>
+            </figcaption>
+          </figure>
+
+          <!-- Kanan: Detail Identitas & Komitmen Penjual -->
+          <div class="seller-info-card">
+            <div class="seller-identity-head">
+              <div>
+                <h3>Mustyx~</h3>
+                <p class="seller-handle">@Mustyx029 · Polymorphism</p>
+              </div>
+              <span class="seller-verified-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span>Admin Resmi</span>
+              </span>
+            </div>
+
+            <p class="seller-bio">
+              MustyxStore dikelola langsung secara personal tanpa perantara dan tanpa balasan bot.
+              Seluruh informasi produk—termasuk cara kerja Family Invite, pembagian kuota token,
+              serta siklus reset limit 5 jam—disampaikan secara jujur sejak awal agar setiap
+              pembeli mendapatkan layanan yang nyaman, hemat, dan bergaransi penuh.
+            </p>
+
+            <dl class="seller-facts">
+              <div class="seller-fact-row">
+                <dt>Akun X Resmi</dt>
+                <dd>@Mustyx029</dd>
+              </div>
+              <div class="seller-fact-row">
+                <dt>Website Resmi</dt>
+                <dd>mustyxstore.vercel.app</dd>
+              </div>
+              <div class="seller-fact-row">
+                <dt>Aktif di X Sejak</dt>
+                <dd>September 2023</dd>
+              </div>
+              <div class="seller-fact-row">
+                <dt>Jam Operasional</dt>
+                <dd class="tabular">08:00 – 23:00 WIB (Setiap Hari)</dd>
+              </div>
+            </dl>
+
+            <div class="seller-safety-note">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8v4" />
+                <path d="M12 16h.01" />
+              </svg>
+              <p>
+                <strong>Verifikasi Keamanan:</strong> Transaksi resmi hanya menggunakan QRIS DANA
+                Bisnis atau DANA <strong>089531430504</strong> di halaman ini dan dikonfirmasi
+                langsung ke DM X <strong>@Mustyx029</strong>.
+              </p>
+            </div>
+
+            <div class="seller-actions">
+              <a
+                href="https://x.com/Mustyx029"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <svg class="icon-x" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+                <span>Kunjungi Profil @Mustyx029</span>
+              </a>
+              <a href="#pembayaran" class="btn btn-outline">
+                <span>Metode Pembayaran</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -1170,6 +1288,7 @@
         <a href="#harga">Daftar Harga</a>
         <a href="#pembayaran">Pembayaran</a>
         <a href="#aturan">Aturan Pembeli</a>
+        <a href="#tentang-penjual">Tentang Penjual</a>
         <button type="button" class="footer-link-btn" id="reopenNoticeBtn">Info Family Invite</button>
         <a href="https://x.com/Mustyx029" target="_blank" rel="noopener noreferrer">X (@Mustyx029)</a>
       </div>
