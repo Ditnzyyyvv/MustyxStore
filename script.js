@@ -5,8 +5,8 @@
   // State
   let selectedPlan = {
     category: "Bulanan",
-    duration: "3 Bulan",
-    price: "Rp 45.000",
+    duration: "6 Bulan",
+    price: "Rp 90.000",
   };
   let selectedMethod = "QRIS";
 
@@ -151,8 +151,8 @@
 
       selectedPlan = {
         category: row.dataset.category || "Bulanan",
-        duration: row.dataset.duration || "3 Bulan",
-        price: row.dataset.price || "Rp 45.000",
+        duration: row.dataset.duration || "6 Bulan",
+        price: row.dataset.price || "Rp 90.000",
       };
 
       updateOrderDisplay();
