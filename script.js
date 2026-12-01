@@ -138,6 +138,25 @@
     }, 1800);
   }
 
+  // Toggle Paket Lainnya (8–12 Bulan)
+  const toggleMorePlansBtn = document.getElementById("toggleMorePlansBtn");
+  const toggleMorePlansLabel = document.getElementById("toggleMorePlansLabel");
+  const morePlansGroup = document.getElementById("morePlansGroup");
+
+  if (toggleMorePlansBtn && morePlansGroup) {
+    toggleMorePlansBtn.addEventListener("click", () => {
+      const isExpanded = toggleMorePlansBtn.getAttribute("aria-expanded") === "true";
+      const nextExpanded = !isExpanded;
+      toggleMorePlansBtn.setAttribute("aria-expanded", String(nextExpanded));
+      morePlansGroup.hidden = !nextExpanded;
+      if (toggleMorePlansLabel) {
+        toggleMorePlansLabel.textContent = nextExpanded
+          ? "Sembunyikan Paket Lainnya (8–12 Bulan)"
+          : "Lihat Paket Lainnya (8–12 Bulan)";
+      }
+    });
+  }
+
   // Plan Selection
   planRows.forEach((row) => {
     row.addEventListener("click", () => {
