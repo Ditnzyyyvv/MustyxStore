@@ -3,6 +3,10 @@
 
   let adminPassword = sessionStorage.getItem(SESSION_KEY) || "";
   let catalogProducts = [];
+  let catalogCategories = [];
+  let activeCategory = "ALL";
+  let showAllApps = false;
+  let selectedProductId = "";
   let activeQuote = null;
   let lastDeliveredText = "";
 
@@ -22,7 +26,18 @@
   const statMarkup = document.getElementById("statMarkup");
 
   const productSearch = document.getElementById("adminProductSearch");
-  const productSelect = document.getElementById("adminProductSelect");
+  const readyOnlyToggle = document.getElementById("adminReadyOnly");
+  const appGrid = document.getElementById("adminAppGrid");
+  const appCountLabel = document.getElementById("adminAppCountLabel");
+  const appsToggleBtn = document.getElementById("adminAppsToggleBtn");
+  const productGrid = document.getElementById("adminProductGrid");
+
+  const orderPanel = document.getElementById("adminOrderPanel");
+  const selectedProductIdInput = document.getElementById("adminSelectedProductId");
+  const selectedIconSlot = document.getElementById("adminSelectedIconSlot");
+  const selectedNameEl = document.getElementById("adminSelectedName");
+  const selectedMetaEl = document.getElementById("adminSelectedMeta");
+
   const qtyInput = document.getElementById("adminQtyInput");
   const refInput = document.getElementById("adminRefInput");
   const dynamicInputsWrap = document.getElementById("adminDynamicInputs");
@@ -148,39 +163,181 @@
     });
   }
 
-  function renderProductOptions() {
-    if (!productSelect) return;
-    const q = (productSearch ? productSearch.value : "").trim().toLowerCase();
-    const filtered = catalogProducts.filter((p) => {
-      if (!q) return true;
-      return `${p.name} ${p.category} ${p.id}`.toLowerCase().includes(q);
+  function selectProduct(product, scrollToOrder = false) {
+    if (!product) return;
+    selectedProductId = product.id;
+    activeQuote = null;
+    if (selectedProductIdInput) selectedProductIdInput.value = product.id;
+    if (submitOrderBtn) submitOrderBtn.disabled = true;
+    if (checkQuoteBtn) checkQuoteBtn.disabled = false;
+    if (quoteResultBox) quoteResultBox.hidden = true;
+    if (orderActionError) orderActionError.hidden = true;
+
+    if (selectedIconSlot) {
+      selectedIconSlot.innerHTML = "";
+      if (window.MustyxBrands) {
+        selectedIconSlot.appendChild(window.MustyxBrands.createBrandIconEl(product.category, "is-lg-icon"));
+      }
+    }
+    if (selectedNameEl) {
+      selectedNameEl.textContent = `${product.name} (${product.id})`;
+    }
+    if (selectedMetaEl) {
+      selectedMetaEl.textContent = `${product.category} · Modal ${formatIdr(product.modal_price)} · Jual ${formatIdr(product.selling_price)} · Untung +${formatIdr(product.profit)} · Stok ${product.stock}`;
+    }
+
+    renderDynamicInputs(product);
+    renderAdminProductGrid();
+
+    if (scrollToOrder && orderPanel) {
+      orderPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  function buildCategories() {
+    const map = new Map();
+    catalogProducts.forEach((p) => {
+      const cat = p.category || "Lainnya";
+      const entry = map.get(cat) || { name: cat, total: 0, available: 0 };
+      entry.total += 1;
+      if (p.available) entry.available += 1;
+      map.set(cat, entry);
+    });
+    catalogCategories = Array.from(map.values()).sort((a, b) => {
+      if ((b.available > 0) !== (a.available > 0)) return b.available > 0 ? 1 : -1;
+      if (b.available !== a.available) return b.available - a.available;
+      return a.name.localeCompare(b.name, "id");
+    });
+  }
+
+  function renderAdminAppGrid() {
+    if (!appGrid) return;
+    const readyOnly = readyOnlyToggle ? readyOnlyToggle.checked : true;
+    const list = readyOnly
+      ? catalogCategories.filter((c) => c.available > 0)
+      : catalogCategories;
+
+    if (appCountLabel) {
+      appCountLabel.textContent = `Daftar Aplikasi (${list.length} kategori)`;
+    }
+
+    appGrid.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+
+    // "Semua" tile
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = `app-tile is-all${activeCategory === "ALL" ? " is-active" : ""}`;
+    allBtn.innerHTML = `<span class="brand-app-icon is-all-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="app-tile-name">Semua</span>`;
+    allBtn.addEventListener("click", () => {
+      activeCategory = "ALL";
+      renderAdminAppGrid();
+      renderAdminProductGrid();
+    });
+    fragment.appendChild(allBtn);
+
+    const limit = showAllApps ? list.length : 18;
+    list.slice(0, limit).forEach((cat) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isReady = cat.available > 0;
+      btn.className = `app-tile${isReady ? " is-ready" : " is-empty"}${activeCategory === cat.name ? " is-active" : ""}`;
+
+      if (window.MustyxBrands) {
+        btn.appendChild(window.MustyxBrands.createBrandIconEl(cat.name));
+      }
+
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "app-tile-name";
+      nameSpan.textContent = cat.name;
+
+      const countSpan = document.createElement("span");
+      countSpan.className = `app-tile-count tabular${isReady ? " is-ready" : ""}`;
+      countSpan.textContent = String(cat.available);
+
+      btn.append(nameSpan, countSpan);
+      btn.addEventListener("click", () => {
+        activeCategory = cat.name;
+        renderAdminAppGrid();
+        renderAdminProductGrid();
+      });
+
+      fragment.appendChild(btn);
     });
 
-    const prevSelected = productSelect.value;
-    productSelect.innerHTML = "";
+    appGrid.appendChild(fragment);
+
+    if (appsToggleBtn) {
+      if (list.length > 18) {
+        appsToggleBtn.hidden = false;
+        appsToggleBtn.textContent = showAllApps
+          ? "Ringkas daftar aplikasi"
+          : `Lihat semua aplikasi (${list.length})`;
+      } else {
+        appsToggleBtn.hidden = true;
+      }
+    }
+  }
+
+  function renderAdminProductGrid() {
+    if (!productGrid) return;
+    const q = (productSearch ? productSearch.value : "").trim().toLowerCase();
+    const readyOnly = readyOnlyToggle ? readyOnlyToggle.checked : true;
+
+    const filtered = catalogProducts.filter((p) => {
+      if (readyOnly && !p.available) return false;
+      if (activeCategory !== "ALL" && p.category !== activeCategory) return false;
+      if (q && !`${p.name} ${p.category} ${p.id}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    productGrid.innerHTML = "";
 
     if (filtered.length === 0) {
-      const opt = document.createElement("option");
-      opt.value = "";
-      opt.textContent = "Tidak ada produk yang cocok";
-      productSelect.appendChild(opt);
+      productGrid.innerHTML =
+        '<p class="admin-panel-sub">Tidak ada produk yang cocok. Coba pilih aplikasi lain atau matikan filter Ready saja.</p>';
       return;
     }
 
-    filtered.forEach((p) => {
-      const opt = document.createElement("option");
-      opt.value = p.id;
-      const statusTag = p.available ? `Stok ${p.stock}` : "HABIS";
-      opt.textContent = `[${p.id}] ${p.name} — Modal ${formatIdr(p.modal_price)} · Jual ${formatIdr(p.selling_price)} (${statusTag})`;
-      productSelect.appendChild(opt);
+    const fragment = document.createDocumentFragment();
+    filtered.slice(0, 48).forEach((p) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `admin-prod-card${p.id === selectedProductId ? " is-selected" : ""}${p.available ? "" : " is-out"}`;
+
+      const head = document.createElement("div");
+      head.className = "admin-prod-head";
+
+      const brandWrap = document.createElement("div");
+      brandWrap.className = "catalog-brand-group";
+      if (window.MustyxBrands) {
+        brandWrap.appendChild(window.MustyxBrands.createBrandIconEl(p.category, "is-card-icon"));
+      }
+      const catTag = document.createElement("span");
+      catTag.className = "catalog-cat-pill";
+      catTag.textContent = `${p.category} · ${p.id}`;
+      brandWrap.appendChild(catTag);
+
+      const stockPill = document.createElement("span");
+      stockPill.className = `catalog-stock-pill${p.available ? " is-ready" : " is-empty"} tabular`;
+      stockPill.textContent = p.available ? `Stok ${p.stock}` : "Habis";
+
+      head.append(brandWrap, stockPill);
+
+      const title = document.createElement("strong");
+      title.className = "admin-prod-title";
+      title.textContent = p.name;
+
+      const prices = document.createElement("div");
+      prices.className = "admin-prod-prices tabular";
+      prices.innerHTML = `<span>Modal <b>${formatIdr(p.modal_price)}</b></span><span>Jual <b class="is-blue-txt">${formatIdr(p.selling_price)}</b></span><span class="is-profit-txt">+${formatIdr(p.profit)}</span>`;
+
+      btn.append(head, title, prices);
+      btn.addEventListener("click", () => selectProduct(p, true));
+      fragment.appendChild(btn);
     });
 
-    if (prevSelected && filtered.some((p) => p.id === prevSelected)) {
-      productSelect.value = prevSelected;
-    }
-
-    const active = catalogProducts.find((p) => p.id === productSelect.value);
-    renderDynamicInputs(active);
+    productGrid.appendChild(fragment);
   }
 
   async function loadDashboard() {
@@ -206,7 +363,19 @@
       }
 
       catalogProducts = Array.isArray(catalog.products) ? catalog.products : [];
-      renderProductOptions();
+      buildCategories();
+      renderAdminAppGrid();
+
+      const currentProduct =
+        catalogProducts.find((p) => p.id === selectedProductId) ||
+        catalogProducts.find((p) => p.available) ||
+        catalogProducts[0];
+      if (currentProduct) {
+        selectProduct(currentProduct, false);
+      } else {
+        renderAdminProductGrid();
+      }
+
       if (refInput && !refInput.value) refInput.value = generateReference();
 
       // Render Orders
@@ -313,16 +482,20 @@
   }
 
   if (productSearch) {
-    productSearch.addEventListener("input", renderProductOptions);
+    productSearch.addEventListener("input", renderAdminProductGrid);
   }
 
-  if (productSelect) {
-    productSelect.addEventListener("change", () => {
-      activeQuote = null;
-      if (submitOrderBtn) submitOrderBtn.disabled = true;
-      if (quoteResultBox) quoteResultBox.hidden = true;
-      const active = catalogProducts.find((p) => p.id === productSelect.value);
-      renderDynamicInputs(active);
+  if (readyOnlyToggle) {
+    readyOnlyToggle.addEventListener("change", () => {
+      renderAdminAppGrid();
+      renderAdminProductGrid();
+    });
+  }
+
+  if (appsToggleBtn) {
+    appsToggleBtn.addEventListener("click", () => {
+      showAllApps = !showAllApps;
+      renderAdminAppGrid();
     });
   }
 
@@ -330,9 +503,12 @@
   if (checkQuoteBtn) {
     checkQuoteBtn.addEventListener("click", async () => {
       if (orderActionError) orderActionError.hidden = true;
-      const productId = productSelect ? productSelect.value : "";
+      const productId = selectedProductId;
       const quantity = Number.parseInt(qtyInput ? qtyInput.value : "1", 10) || 1;
-      if (!productId) return;
+      if (!productId) {
+        showToast("Pilih produk terlebih dahulu.");
+        return;
+      }
 
       checkQuoteBtn.disabled = true;
       try {
@@ -369,13 +545,12 @@
   if (fulfillForm) {
     fulfillForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (!activeQuote) {
+      if (!activeQuote || !selectedProductId) {
         showToast("Cek quote terlebih dahulu sebelum membeli.");
         return;
       }
       if (orderActionError) orderActionError.hidden = true;
 
-      const productId = productSelect ? productSelect.value : "";
       const quantity = Number.parseInt(qtyInput ? qtyInput.value : "1", 10) || 1;
       const reference = (refInput ? refInput.value : "").trim() || generateReference();
 
@@ -394,7 +569,7 @@
           method: "POST",
           headers: { "Idempotency-Key": reference },
           body: {
-            product_id: productId,
+            product_id: selectedProductId,
             quantity,
             expected_unit_price: activeQuote.unit_price,
             customer_reference: reference,

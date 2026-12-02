@@ -510,9 +510,13 @@
   const catalogMoreBar = document.getElementById("catalogMoreBar");
   const catalogCountNote = document.getElementById("catalogCountNote");
   const catalogLoadMoreBtn = document.getElementById("catalogLoadMoreBtn");
+  const catalogAppPickerWrap = document.getElementById("catalogAppPickerWrap");
+  const catalogAppGrid = document.getElementById("catalogAppGrid");
+  const catalogAppsToggleBtn = document.getElementById("catalogAppsToggleBtn");
 
   const catalogDetailModal = document.getElementById("catalogDetailModal");
   const catalogModalClose = document.getElementById("catalogModalClose");
+  const catalogModalIconSlot = document.getElementById("catalogModalIconSlot");
   const catalogModalCategory = document.getElementById("catalogModalCategory");
   const catalogModalTitle = document.getElementById("catalogModalTitle");
   const catalogModalPrice = document.getElementById("catalogModalPrice");
@@ -524,8 +528,87 @@
   const catalogModalSelectBtn = document.getElementById("catalogModalSelectBtn");
 
   let catalogProducts = [];
+  let catalogCategories = [];
+  let activeCatalogCategory = "ALL";
+  let catalogShowAllApps = false;
   let catalogVisibleLimit = 12;
   let activeModalProduct = null;
+
+  function renderAppPickerGrid() {
+    if (!catalogAppGrid || !catalogAppPickerWrap) return;
+    const readyOnly = catalogReadyOnly ? catalogReadyOnly.checked : true;
+    const visibleCats = readyOnly
+      ? catalogCategories.filter((c) => c.available > 0)
+      : catalogCategories;
+
+    if (visibleCats.length === 0) {
+      catalogAppPickerWrap.hidden = true;
+      return;
+    }
+
+    catalogAppPickerWrap.hidden = false;
+    catalogAppGrid.innerHTML = "";
+
+    const fragment = document.createDocumentFragment();
+
+    // "Semua" tile
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = `app-tile is-all${activeCatalogCategory === "ALL" ? " is-active" : ""}`;
+    allBtn.innerHTML = `<span class="brand-app-icon is-all-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="app-tile-name">Semua Aplikasi</span>`;
+    allBtn.addEventListener("click", () => {
+      activeCatalogCategory = "ALL";
+      catalogVisibleLimit = 12;
+      renderAppPickerGrid();
+      renderCatalog();
+    });
+    fragment.appendChild(allBtn);
+
+    const limit = catalogShowAllApps ? visibleCats.length : 15;
+    const slice = visibleCats.slice(0, limit);
+
+    slice.forEach((cat) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isReady = cat.available > 0;
+      btn.className = `app-tile${isReady ? " is-ready" : " is-empty"}${activeCatalogCategory === cat.name ? " is-active" : ""}`;
+
+      if (window.MustyxBrands) {
+        btn.appendChild(window.MustyxBrands.createBrandIconEl(cat.name));
+      }
+
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "app-tile-name";
+      nameSpan.textContent = cat.name;
+
+      const dot = document.createElement("span");
+      dot.className = `app-tile-count tabular${isReady ? " is-ready" : ""}`;
+      dot.textContent = isReady ? String(cat.available) : "0";
+
+      btn.append(nameSpan, dot);
+      btn.addEventListener("click", () => {
+        activeCatalogCategory = cat.name;
+        catalogVisibleLimit = 12;
+        renderAppPickerGrid();
+        renderCatalog();
+      });
+
+      fragment.appendChild(btn);
+    });
+
+    catalogAppGrid.appendChild(fragment);
+
+    if (catalogAppsToggleBtn) {
+      if (visibleCats.length > 15) {
+        catalogAppsToggleBtn.hidden = false;
+        catalogAppsToggleBtn.textContent = catalogShowAllApps
+          ? "Ringkas daftar aplikasi"
+          : `Lihat semua aplikasi (${visibleCats.length})`;
+      } else {
+        catalogAppsToggleBtn.hidden = true;
+      }
+    }
+  }
 
   function selectCatalogProduct(product, qty = 1) {
     const safeQty = Math.max(
@@ -568,6 +651,12 @@
     const minQty = product.minimum_quantity || 1;
     const maxQty = Math.max(minQty, Math.min(product.maximum_quantity || 10, product.stock || minQty));
 
+    if (catalogModalIconSlot) {
+      catalogModalIconSlot.innerHTML = "";
+      if (window.MustyxBrands) {
+        catalogModalIconSlot.appendChild(window.MustyxBrands.createBrandIconEl(product.category, "is-lg-icon"));
+      }
+    }
     if (catalogModalCategory) catalogModalCategory.textContent = product.category;
     if (catalogModalTitle) catalogModalTitle.textContent = product.name;
     if (catalogModalPrice) catalogModalPrice.textContent = formatIdr(product.price);
@@ -602,7 +691,7 @@
     if (!catalogGrid) return;
 
     const query = (catalogSearchInput ? catalogSearchInput.value : "").trim().toLowerCase();
-    const category = catalogCategorySelect ? catalogCategorySelect.value : "ALL";
+    const category = activeCatalogCategory;
     const readyOnly = catalogReadyOnly ? catalogReadyOnly.checked : true;
 
     const filtered = catalogProducts.filter((item) => {
@@ -621,7 +710,7 @@
       if (catalogStateBox && catalogStateText) {
         catalogStateBox.hidden = false;
         catalogStateText.textContent =
-          "Tidak ada produk yang cocok dengan filter tersebut. Coba ubah kata kunci atau matikan filter Ready Stock.";
+          "Tidak ada produk yang cocok dengan filter tersebut. Coba pilih aplikasi lain atau matikan filter Ready Stock.";
       }
       if (catalogMoreBar) catalogMoreBar.hidden = true;
       return;
@@ -634,10 +723,20 @@
 
     visibleItems.forEach((product) => {
       const card = document.createElement("article");
-      card.className = `catalog-card${product.available ? "" : " is-out"}`;
+      card.className = `catalog-card is-visual-card${product.available ? "" : " is-out"}`;
 
-      const top = document.createElement("div");
-      top.className = "catalog-card-top";
+      const head = document.createElement("div");
+      head.className = "catalog-visual-head";
+
+      if (window.MustyxBrands) {
+        head.appendChild(window.MustyxBrands.createBrandIconEl(product.category, "is-lg-icon"));
+      }
+
+      const titleCol = document.createElement("div");
+      titleCol.className = "catalog-visual-title-col";
+
+      const metaRow = document.createElement("div");
+      metaRow.className = "catalog-visual-meta";
 
       const catBadge = document.createElement("span");
       catBadge.className = "catalog-cat-pill";
@@ -647,32 +746,24 @@
       stockBadge.className = `catalog-stock-pill${product.available ? " is-ready" : " is-empty"} tabular`;
       stockBadge.textContent = product.available ? `Stok ${product.stock}` : "Habis";
 
-      top.append(catBadge, stockBadge);
+      metaRow.append(catBadge, stockBadge);
 
       const title = document.createElement("h3");
       title.className = "catalog-card-title";
       title.textContent = product.name;
 
-      const excerpt = document.createElement("p");
-      excerpt.className = "catalog-card-desc";
-      const cleanSnippet = (product.description || "").replace(/\s+/g, " ").trim();
-      excerpt.textContent =
-        cleanSnippet.length > 96
-          ? `${cleanSnippet.slice(0, 96)}…`
-          : cleanSnippet || "Pengiriman cepat via sistem reseller resmi MustyxStore.";
+      titleCol.append(metaRow, title);
+      head.appendChild(titleCol);
 
       const footer = document.createElement("div");
       footer.className = "catalog-card-footer";
 
       const priceWrap = document.createElement("div");
       priceWrap.className = "catalog-price-wrap";
-      const priceLabel = document.createElement("span");
-      priceLabel.className = "catalog-price-label";
-      priceLabel.textContent = product.id;
       const priceValue = document.createElement("strong");
       priceValue.className = "catalog-price-value tabular";
       priceValue.textContent = formatIdr(product.price);
-      priceWrap.append(priceLabel, priceValue);
+      priceWrap.appendChild(priceValue);
 
       const actions = document.createElement("div");
       actions.className = "catalog-card-actions";
@@ -680,7 +771,7 @@
       const detailBtn = document.createElement("button");
       detailBtn.type = "button";
       detailBtn.className = "btn btn-outline btn-sm";
-      detailBtn.textContent = "Detail";
+      detailBtn.textContent = "Info";
       detailBtn.addEventListener("click", () => openCatalogModal(product));
 
       const buyBtn = document.createElement("button");
@@ -693,7 +784,7 @@
       actions.append(detailBtn, buyBtn);
       footer.append(priceWrap, actions);
 
-      card.append(top, title, excerpt, footer);
+      card.append(head, footer);
       fragment.appendChild(card);
     });
 
@@ -730,11 +821,12 @@
       }
 
       catalogProducts = Array.isArray(data.products) ? data.products : [];
+      catalogCategories = Array.isArray(data.categories) ? data.categories : [];
 
       if (catalogCategorySelect) {
         const currentVal = catalogCategorySelect.value;
         catalogCategorySelect.innerHTML = '<option value="ALL">Semua Kategori</option>';
-        (data.categories || []).forEach((cat) => {
+        catalogCategories.forEach((cat) => {
           const opt = document.createElement("option");
           opt.value = cat.name;
           opt.textContent = `${cat.name} (${cat.available} ready)`;
@@ -749,6 +841,7 @@
         catalogStatusBadge.textContent = `${data.available_count || 0} Ready · ${data.total || 0} Produk`;
       }
 
+      renderAppPickerGrid();
       renderCatalog();
       if (isManualRefresh) {
         showToast("Katalog produk digital berhasil diperbarui.");
@@ -778,6 +871,7 @@
     if (catalogCategorySelect) {
       catalogCategorySelect.addEventListener("change", () => {
         catalogVisibleLimit = 12;
+        renderAppPickerGrid();
         renderCatalog();
       });
     }
@@ -785,9 +879,30 @@
     if (catalogReadyOnly) {
       catalogReadyOnly.addEventListener("change", () => {
         catalogVisibleLimit = 12;
+        renderAppPickerGrid();
         renderCatalog();
       });
     }
+
+    if (catalogAppsToggleBtn) {
+      catalogAppsToggleBtn.addEventListener("click", () => {
+        catalogShowAllApps = !catalogShowAllApps;
+        renderAppPickerGrid();
+      });
+    }
+
+    // Quick App Chips di Hero langsung menyaring Katalog Digital
+    document.querySelectorAll("[data-quick-category]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const targetCat = chip.getAttribute("data-quick-category");
+        if (!targetCat) return;
+        activeCatalogCategory = targetCat;
+        if (catalogReadyOnly) catalogReadyOnly.checked = false;
+        catalogVisibleLimit = 12;
+        renderAppPickerGrid();
+        renderCatalog();
+      });
+    });
 
     if (catalogLoadMoreBtn) {
       catalogLoadMoreBtn.addEventListener("click", () => {

@@ -65,7 +65,7 @@
 
       <!-- Main Reseller Dashboard -->
       <section id="adminDashboardView" hidden>
-        <div class="catalog-head-row" style="margin-bottom: 24px;">
+        <div class="catalog-head-row admin-dash-head">
           <div>
             <h1>Dashboard Reseller BerryGrowID</h1>
             <p id="adminAccountMeta" class="admin-panel-sub">Memuat profil akun...</p>
@@ -95,31 +95,64 @@
           </div>
         </div>
 
+        <!-- Katalog Visual Berikon Aplikasi (Pengganti Dropdown Ribet) -->
+        <div class="admin-panel admin-catalog-panel">
+          <div class="admin-catalog-head">
+            <div>
+              <h2>Pilih Aplikasi &amp; Produk</h2>
+              <p class="admin-panel-sub">
+                Klik ikon aplikasi untuk menyaring produk. Warna <strong>hijau</strong> = ada stok ready, <strong>merah muda</strong> = stok habis.
+              </p>
+            </div>
+            <div class="admin-catalog-controls">
+              <input
+                type="search"
+                id="adminProductSearch"
+                class="admin-input admin-search-input"
+                placeholder="Cari aplikasi / produk / kode p-..."
+                aria-label="Cari produk reseller"
+              />
+              <label class="catalog-stock-toggle">
+                <input type="checkbox" id="adminReadyOnly" checked />
+                <span>Ready saja</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="app-picker-wrap admin-app-picker">
+            <div class="app-picker-head">
+              <span class="app-picker-label" id="adminAppCountLabel">Daftar Aplikasi</span>
+              <button type="button" class="text-link app-picker-toggle" id="adminAppsToggleBtn" hidden>
+                Lihat semua aplikasi
+              </button>
+            </div>
+            <div class="app-icon-grid is-admin-grid" id="adminAppGrid" role="group" aria-label="Daftar aplikasi BerryGrow"></div>
+          </div>
+
+          <div class="admin-product-grid" id="adminProductGrid" aria-live="polite">
+            <p class="admin-panel-sub">Memuat katalog produk...</p>
+          </div>
+        </div>
+
         <div class="admin-panels-grid">
           <!-- Kiri: Form Cek Quote & Proses Pesanan -->
-          <div class="admin-panel">
+          <div class="admin-panel" id="adminOrderPanel">
             <h2>Proses Pesanan Reseller</h2>
             <p class="admin-panel-sub">
-              1. Pilih produk &amp; cek quote stok · 2. Kirim order setelah pembayaran pembeli masuk di QRIS/DANA.
+              1. Pilih produk di atas &amp; cek quote stok · 2. Kirim order setelah pembayaran pembeli masuk di QRIS/DANA.
             </p>
 
-            <form class="admin-form" id="fulfillOrderForm">
-              <div class="admin-field">
-                <label for="adminProductSearch">Cari Produk (Nama / Kode p-...)</label>
-                <input
-                  type="search"
-                  id="adminProductSearch"
-                  class="admin-input"
-                  placeholder="Ketik nama produk atau kode (misal: p-1011, CapCut)..."
-                />
+            <!-- Kartu Produk Terpilih -->
+            <div class="admin-selected-card" id="adminSelectedCard">
+              <div class="admin-selected-left" id="adminSelectedIconSlot"></div>
+              <div class="admin-selected-info">
+                <strong id="adminSelectedName">Belum ada produk dipilih</strong>
+                <span id="adminSelectedMeta" class="tabular">Klik salah satu produk pada katalog di atas.</span>
               </div>
+            </div>
 
-              <div class="admin-field">
-                <label for="adminProductSelect">Pilih Produk</label>
-                <select id="adminProductSelect" class="admin-select" required>
-                  <option value="">Memuat daftar produk...</option>
-                </select>
-              </div>
+            <form class="admin-form" id="fulfillOrderForm">
+              <input type="hidden" id="adminSelectedProductId" value="" />
 
               <div class="admin-inline-row">
                 <div class="admin-field">
@@ -137,7 +170,7 @@
               <div id="adminDynamicInputs"></div>
 
               <div class="admin-inline-row">
-                <button type="button" class="btn btn-outline" id="checkQuoteBtn">
+                <button type="button" class="btn btn-outline" id="checkQuoteBtn" disabled>
                   1. Cek Quote &amp; Stok
                 </button>
                 <button type="submit" class="btn btn-primary" id="submitOrderBtn" disabled>
@@ -146,7 +179,7 @@
               </div>
             </form>
 
-            <p class="admin-error" id="orderActionError" role="alert" hidden style="margin-top: 14px;"></p>
+            <p class="admin-error" id="orderActionError" role="alert" hidden></p>
 
             <!-- Hasil Quote -->
             <div class="admin-quote-box" id="quoteResultBox" hidden>
@@ -157,7 +190,7 @@
 
             <!-- Hasil Pesanan / Data Produk -->
             <div class="admin-quote-box" id="orderResultBox" hidden>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <div class="admin-result-head">
                 <strong id="orderResultTitle">Detail Pesanan</strong>
                 <button type="button" class="btn btn-outline btn-sm" id="copyDeliveredBtn">Salin Data Produk</button>
               </div>
@@ -167,12 +200,12 @@
           </div>
 
           <!-- Kanan: Riwayat Pesanan & Cek Order + Ledger -->
-          <div style="display:flex;flex-direction:column;gap:24px;">
+          <div class="admin-right-stack">
             <div class="admin-panel">
               <h2>Riwayat &amp; Cek Pesanan</h2>
               <p class="admin-panel-sub">Klik pesanan atau masukkan nomor Berry-... untuk menyalin data produk.</p>
 
-              <form class="admin-form" id="lookupOrderForm" style="margin-top:14px;">
+              <form class="admin-form" id="lookupOrderForm">
                 <div class="admin-inline-row">
                   <input
                     type="text"
@@ -205,6 +238,7 @@
     <span id="toastText"></span>
   </div>
 
+  <script src="brand-icons.js"></script>
   <script src="reseller.js"></script>
 </body>
 </html>
