@@ -31,9 +31,10 @@
       <nav class="site-nav" aria-label="Navigasi utama">
         <a href="#fasilitas">Fasilitas</a>
         <a href="#kenapa-mustyxstore">Keunggulan</a>
-        <a href="#harga">Daftar Harga</a>
+        <a href="#harga">Gemini Pro</a>
+        <a href="#katalog-digital">Katalog Digital</a>
         <a href="#pembayaran">Pembayaran</a>
-        <a href="#aturan">Aturan Pembeli</a>
+        <a href="#aturan">Aturan</a>
       </nav>
 
       <div class="header-actions">
@@ -67,7 +68,8 @@
       <div class="container mobile-nav-inner">
         <a href="#fasilitas" class="mobile-link">Fasilitas Layanan</a>
         <a href="#kenapa-mustyxstore" class="mobile-link">Kenapa MustyxStore</a>
-        <a href="#harga" class="mobile-link">Daftar Harga</a>
+        <a href="#harga" class="mobile-link">Daftar Harga Gemini Pro</a>
+        <a href="#katalog-digital" class="mobile-link">Katalog Produk Digital</a>
         <a href="#pembayaran" class="mobile-link">Pembayaran (QRIS / DANA)</a>
         <a href="#aturan" class="mobile-link">Aturan Pembeli</a>
         <a href="#cara-order" class="mobile-link">Cara Pemesanan</a>
@@ -868,8 +870,76 @@
       </div>
     </section>
 
+    <!-- Katalog Produk Digital (Reseller API Live Sync) -->
+    <section class="section section-tinted" id="katalog-digital">
+      <div class="container">
+        <div class="section-head catalog-head-row">
+          <div>
+            <h2>Katalog Produk Digital</h2>
+            <p>
+              Pilihan layanan AI, aplikasi kreatif, streaming, dan proxy lainnya dengan stok &amp; harga
+              terbarui otomatis langsung dari sistem reseller resmi.
+            </p>
+          </div>
+          <div class="catalog-sync-meta">
+            <span class="catalog-live-pill" id="catalogStatusBadge">Memuat katalog...</span>
+            <button type="button" class="btn btn-outline btn-sm" id="refreshCatalogBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <path d="M21 3v6h-6" />
+              </svg>
+              <span>Perbarui Stok</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Toolbar Pencarian & Filter -->
+        <div class="catalog-toolbar" role="search" aria-label="Filter katalog produk digital">
+          <div class="catalog-search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="search"
+              id="catalogSearchInput"
+              class="catalog-input"
+              placeholder="Cari produk (misal: CapCut, Canva, Grok, Netflix, Proxy)..."
+              autocomplete="off"
+              aria-label="Cari produk digital"
+            />
+          </div>
+
+          <select id="catalogCategorySelect" class="catalog-select" aria-label="Filter kategori produk">
+            <option value="ALL">Semua Kategori</option>
+          </select>
+
+          <label class="catalog-stock-toggle">
+            <input type="checkbox" id="catalogReadyOnly" checked />
+            <span>Ready Stock saja</span>
+          </label>
+        </div>
+
+        <!-- Status / Empty / Error Notice -->
+        <div class="catalog-state-box" id="catalogStateBox">
+          <p id="catalogStateText">Mengambil daftar produk terbaru dari server...</p>
+        </div>
+
+        <!-- Grid Produk -->
+        <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+
+        <!-- Tombol Muat Lebih Banyak -->
+        <div class="catalog-more-bar" id="catalogMoreBar" hidden>
+          <p class="catalog-count-note" id="catalogCountNote"></p>
+          <button type="button" class="btn btn-outline" id="catalogLoadMoreBtn">
+            <span>Muat Lebih Banyak Produk</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- Pembayaran Resmi (QRIS & DANA) -->
-    <section class="section section-tinted" id="pembayaran">
+    <section class="section section-bordered" id="pembayaran">
       <div class="container">
         <div class="section-head">
           <h2>Pembayaran Resmi</h2>
@@ -1361,10 +1431,12 @@
 
       <div class="footer-links">
         <a href="#fasilitas">Fasilitas</a>
-        <a href="#harga">Daftar Harga</a>
+        <a href="#harga">Gemini Pro</a>
+        <a href="#katalog-digital">Katalog Digital</a>
         <a href="#pembayaran">Pembayaran</a>
         <a href="#aturan">Aturan Pembeli</a>
         <a href="#tentang-penjual">Tentang Penjual</a>
+        <a href="reseller.html">Panel Reseller</a>
         <button type="button" class="footer-link-btn" id="reopenNoticeBtn">Info Family Invite</button>
         <a href="https://x.com/Mustyx029" target="_blank" rel="noopener noreferrer">X (@Mustyx029)</a>
       </div>
@@ -1603,6 +1675,59 @@
           src="assets/fasilitas-antigravity.png"
           alt="Pratinjau fasilitas MustyxStore"
         />
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal Detail Produk Digital -->
+  <dialog class="lightbox catalog-modal" id="catalogDetailModal" aria-labelledby="catalogModalTitle">
+    <div class="lightbox-surface">
+      <div class="lightbox-header">
+        <div>
+          <span class="catalog-modal-cat" id="catalogModalCategory">Kategori</span>
+          <h3 class="lightbox-title" id="catalogModalTitle">Detail Produk</h3>
+        </div>
+        <button type="button" class="lightbox-close" id="catalogModalClose" aria-label="Tutup detail produk">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="catalog-modal-body">
+        <div class="catalog-modal-meta">
+          <div>
+            <span class="catalog-meta-label">Harga Satuan</span>
+            <strong class="catalog-modal-price tabular" id="catalogModalPrice">Rp 0</strong>
+          </div>
+          <div>
+            <span class="catalog-meta-label">Ketersediaan Stok</span>
+            <strong class="catalog-modal-stock tabular" id="catalogModalStock">0</strong>
+          </div>
+          <div>
+            <span class="catalog-meta-label">Kode Produk</span>
+            <strong class="catalog-modal-id tabular" id="catalogModalId">-</strong>
+          </div>
+        </div>
+
+        <div class="catalog-modal-desc-wrap">
+          <h4>Deskripsi &amp; Ketentuan Produk</h4>
+          <pre class="catalog-modal-desc" id="catalogModalDesc"></pre>
+        </div>
+
+        <div class="catalog-modal-qty-row">
+          <label for="catalogModalQty">Jumlah Pesanan</label>
+          <div class="catalog-qty-control">
+            <input type="number" id="catalogModalQty" class="catalog-qty-input tabular" value="1" min="1" max="10" />
+            <span class="catalog-modal-subtotal tabular" id="catalogModalSubtotal">Total: Rp 0</span>
+          </div>
+        </div>
+
+        <div class="catalog-modal-actions">
+          <button type="button" class="btn btn-primary btn-lg btn-block" id="catalogModalSelectBtn">
+            <span>Pilih &amp; Lanjut ke Pembayaran</span>
+          </button>
+        </div>
       </div>
     </div>
   </dialog>

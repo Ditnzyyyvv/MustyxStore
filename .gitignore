@@ -1,0 +1,10 @@
+# Secrets & local environment (NEVER commit!)
+.env
+.env.local
+.env.*.local
+
+# Dependencies & Vercel metadata
+node_modules/
+.vercel/
+.DS_Store
+Thumbs.db
