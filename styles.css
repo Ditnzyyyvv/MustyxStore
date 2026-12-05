@@ -272,12 +272,104 @@ button {
 }
 
 .header-switch-link.is-premium {
-  color: var(--bg-navy);
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #0B0D12;
+  color: #F5D793;
+  border: 1px solid rgba(214, 179, 106, 0.45);
+  font-weight: 700;
 }
 
 .header-switch-link.is-premium:hover {
-  background-color: #0B0D12;
-  color: #D6B36A;
+  background-color: #171B26;
+  color: #FCE6B1;
+}
+
+/* Eye-Catching Periodic Jelly + Gold Sheen Trigger (GPU transform only) */
+.is-jelly-trigger {
+  position: relative;
+  overflow: hidden;
+  animation: jellyNudge 3.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.is-jelly-trigger::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 244, 214, 0.34) 50%,
+    transparent 100%
+  );
+  animation: goldSheenSweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.is-jelly-trigger:hover,
+.is-jelly-trigger:focus-visible {
+  animation: jellyPop 520ms ease-out 1;
+}
+
+@keyframes jellyNudge {
+  0%, 74%, 100% {
+    transform: scale3d(1, 1, 1);
+  }
+  79% {
+    transform: scale3d(1.09, 0.91, 1);
+  }
+  84% {
+    transform: scale3d(0.94, 1.07, 1);
+  }
+  89% {
+    transform: scale3d(1.04, 0.96, 1);
+  }
+  94% {
+    transform: scale3d(0.98, 1.02, 1);
+  }
+}
+
+@keyframes jellyPop {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  30% {
+    transform: scale3d(1.12, 0.88, 1);
+  }
+  55% {
+    transform: scale3d(0.92, 1.09, 1);
+  }
+  75% {
+    transform: scale3d(1.05, 0.96, 1);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes goldSheenSweep {
+  0%, 72% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  76% {
+    opacity: 1;
+  }
+  96% {
+    transform: translateX(420%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(420%);
+    opacity: 0;
+  }
 }
 
 /* Main Stage */
@@ -649,6 +741,21 @@ button {
 
 @media (max-width: 640px) {
   .header-switch {
+    padding: 0;
+    background: transparent;
+    border: none;
+  }
+
+  .header-switch-link.is-family-link {
+    display: none;
+  }
+
+  .header-switch-link.is-premium {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .header-inner .btn-dark {
     display: none;
   }
 
@@ -707,6 +814,8 @@ button {
   *,
   *::before,
   *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
