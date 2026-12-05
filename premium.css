@@ -1,0 +1,683 @@
+/* ==========================================================================
+   MustyxStore Private Edition — Editorial Obsidian & Champagne Gold
+   (Refined · High-Contrast · Zero Mobile Lag)
+   ========================================================================== */
+
+:root {
+  --lux-bg: #0B0D12;
+  --lux-surface: #12151E;
+  --lux-surface-alt: #171B26;
+
+  --lux-ink: #F5F2EB;
+  --lux-ink-soft: #C4C8D4;
+  --lux-ink-muted: #939AA8;
+
+  --lux-gold: #D6B36A;
+  --lux-gold-hover: #E3C480;
+  --lux-gold-ink: #0B0D12;
+  --lux-gold-soft: rgba(214, 179, 106, 0.12);
+  --lux-gold-border: rgba(214, 179, 106, 0.30);
+
+  --lux-border: rgba(245, 242, 235, 0.11);
+  --lux-border-strong: rgba(245, 242, 235, 0.22);
+
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 160ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--lux-bg);
+  color: var(--lux-ink);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--lux-ink);
+  background-color: var(--lux-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lux-gold);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--lux-ink);
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 200;
+  padding: 10px 18px;
+  background-color: var(--lux-gold);
+  color: var(--lux-gold-ink);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.lux-container {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.lux-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #0B0D12;
+  border-bottom: 1px solid var(--lux-border);
+}
+
+.lux-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 70px;
+}
+
+.lux-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.lux-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: var(--lux-gold-soft);
+  border: 1px solid var(--lux-gold-border);
+  color: var(--lux-gold);
+}
+
+.lux-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.lux-brand-text strong {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--lux-ink);
+}
+
+.lux-brand-text small {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lux-gold);
+}
+
+.lux-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--lux-surface);
+  border: 1px solid var(--lux-border);
+}
+
+.lux-nav-link {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--lux-ink-soft);
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.lux-nav-link:hover {
+  color: var(--lux-ink);
+}
+
+.lux-nav-link.is-active {
+  background-color: var(--lux-gold-soft);
+  color: var(--lux-gold);
+}
+
+/* Buttons */
+.lux-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1;
+  padding: 13px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.lux-btn:active {
+  transform: scale(0.985);
+}
+
+.lux-btn-sm {
+  padding: 9px 15px;
+  font-size: 13px;
+}
+
+.lux-btn-lg {
+  padding: 15px 22px;
+  font-size: 15px;
+}
+
+.lux-btn-block {
+  width: 100%;
+}
+
+.lux-btn-gold {
+  background-color: var(--lux-gold);
+  color: var(--lux-gold-ink);
+  border-color: var(--lux-gold);
+}
+
+.lux-btn-gold:hover {
+  background-color: var(--lux-gold-hover);
+  border-color: var(--lux-gold-hover);
+}
+
+.lux-btn-ghost {
+  background-color: transparent;
+  color: var(--lux-ink);
+  border-color: var(--lux-border-strong);
+}
+
+.lux-btn-ghost:hover {
+  background-color: rgba(245, 242, 235, 0.06);
+  border-color: var(--lux-gold-border);
+  color: var(--lux-gold);
+}
+
+/* Main Layout */
+.lux-main {
+  flex: 1;
+  padding: 56px 0 76px;
+}
+
+.lux-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.lux-hero-copy h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--lux-ink);
+}
+
+.lux-lead {
+  margin-top: 20px;
+  font-size: 16.5px;
+  line-height: 1.72;
+  color: var(--lux-ink-soft);
+  max-width: 52ch;
+}
+
+.lux-lead strong {
+  color: var(--lux-ink);
+}
+
+/* Editorial Pillars */
+.lux-pillars {
+  margin: 34px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--lux-border);
+}
+
+.lux-pillar {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--lux-border);
+}
+
+.lux-pillar dt {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--lux-gold);
+}
+
+.lux-pillar dd {
+  margin: 5px 0 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--lux-ink-soft);
+}
+
+/* Luxury Membership Key Card */
+.lux-card {
+  background-color: var(--lux-surface);
+  border: 1px solid var(--lux-gold-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.85);
+}
+
+.lux-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 28px 20px;
+  border-bottom: 1px solid var(--lux-border);
+  background-color: var(--lux-surface-alt);
+}
+
+.lux-card-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lux-gold);
+  margin-bottom: 6px;
+}
+
+.lux-card-top h2 {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.lux-key-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background-color: var(--lux-gold-soft);
+  border: 1px solid var(--lux-gold-border);
+  color: var(--lux-gold);
+}
+
+.lux-price-block {
+  padding: 26px 28px 22px;
+  border-bottom: 1px solid var(--lux-border);
+}
+
+.lux-price-main {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.lux-currency {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--lux-gold);
+}
+
+.lux-price-main strong {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 4.5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--lux-ink);
+}
+
+.lux-price-note {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--lux-ink-muted);
+}
+
+.lux-spec-list {
+  padding: 8px 28px;
+}
+
+.lux-spec-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--lux-border);
+  font-size: 14.5px;
+}
+
+.lux-spec-list li:last-child {
+  border-bottom: none;
+}
+
+.lux-spec-list span {
+  color: var(--lux-ink-muted);
+}
+
+.lux-spec-list strong {
+  color: var(--lux-ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+.lux-card-actions {
+  padding: 22px 28px 26px;
+  border-top: 1px solid var(--lux-border);
+  background-color: var(--lux-surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Showcase: Feature Preview + Redeem Steps */
+.lux-showcase {
+  margin-top: 56px;
+  padding-top: 48px;
+  border-top: 1px solid var(--lux-border);
+}
+
+.lux-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.lux-preview-panel {
+  margin: 0;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background-color: var(--lux-surface);
+  border: 1px solid var(--lux-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.lux-preview-frame {
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background-color: #18181B;
+  border: 1px solid var(--lux-border-strong);
+}
+
+.lux-preview-frame img {
+  display: block;
+  width: 311px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.lux-preview-caption {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lux-preview-caption strong {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--lux-ink);
+}
+
+.lux-preview-caption span {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--lux-ink-muted);
+}
+
+.lux-steps-panel h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.2rem);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.lux-steps {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--lux-border);
+}
+
+.lux-steps li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--lux-border);
+}
+
+.lux-step-num {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--lux-gold);
+  line-height: 1.2;
+}
+
+.lux-steps h3 {
+  font-family: var(--font-sans);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--lux-ink);
+}
+
+.lux-steps p {
+  margin-top: 5px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--lux-ink-soft);
+}
+
+/* Switch Strip */
+.lux-switch-strip {
+  margin-top: 48px;
+  padding: 22px 26px;
+  border-radius: var(--radius-lg);
+  background-color: var(--lux-surface);
+  border: 1px solid var(--lux-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.lux-switch-strip strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--lux-ink);
+}
+
+.lux-switch-strip p {
+  margin-top: 3px;
+  font-size: 14px;
+  color: var(--lux-ink-muted);
+}
+
+/* Footer */
+.lux-footer {
+  border-top: 1px solid var(--lux-border);
+  background-color: #080A0E;
+  padding: 24px 0;
+}
+
+.lux-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: 14px;
+  color: var(--lux-ink-muted);
+}
+
+.lux-footer strong {
+  color: var(--lux-ink);
+}
+
+.lux-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.lux-footer-links a {
+  color: var(--lux-gold);
+  font-weight: 600;
+}
+
+.lux-footer-links a:hover {
+  color: var(--lux-gold-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Toast */
+.lux-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 300;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  background-color: var(--lux-gold);
+  color: var(--lux-gold-ink);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.7);
+}
+
+.lux-toast[hidden] {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .lux-hero,
+  .lux-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .lux-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .lux-main {
+    padding: 36px 0 56px;
+  }
+
+  .lux-card-top,
+  .lux-price-block,
+  .lux-spec-list,
+  .lux-card-actions {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .lux-toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

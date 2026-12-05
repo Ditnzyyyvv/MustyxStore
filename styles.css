@@ -246,6 +246,40 @@ button {
   color: var(--ink-primary);
 }
 
+.header-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background-color: #F1F5F9;
+  border: 1px solid var(--border-subtle);
+}
+
+.header-switch-link {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.header-switch-link.is-active {
+  background-color: #FFFFFF;
+  color: var(--accent);
+}
+
+.header-switch-link.is-premium {
+  color: var(--bg-navy);
+}
+
+.header-switch-link.is-premium:hover {
+  background-color: #0B0D12;
+  color: #D6B36A;
+}
+
 /* Main Stage */
 .main-stage {
   flex: 1;
@@ -502,6 +536,64 @@ button {
   color: var(--danger-ink);
 }
 
+/* Link Card to Private Key Redeem Edition */
+.premium-switch-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+  padding: 24px 26px;
+  border-radius: var(--radius-lg);
+  background-color: #0B0D12;
+  border: 1px solid rgba(214, 179, 106, 0.35);
+  color: #F5F2EB;
+}
+
+.premium-switch-copy {
+  flex: 1;
+  min-width: 240px;
+}
+
+.premium-switch-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #D6B36A;
+  margin-bottom: 6px;
+}
+
+.premium-switch-card h2 {
+  font-size: 19.5px;
+  font-weight: 700;
+  color: #F5F2EB;
+  line-height: 1.25;
+}
+
+.premium-switch-card p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.58;
+  color: #C4C8D4;
+}
+
+.premium-switch-card strong {
+  color: #F5F2EB;
+}
+
+.btn-gold {
+  background-color: #D6B36A;
+  color: #0B0D12;
+  border-color: #D6B36A;
+}
+
+.btn-gold:hover {
+  background-color: #E3C480;
+  border-color: #E3C480;
+}
+
 /* Footer */
 .site-footer {
   background-color: var(--bg-navy);
@@ -556,6 +648,10 @@ button {
 }
 
 @media (max-width: 640px) {
+  .header-switch {
+    display: none;
+  }
+
   .main-stage {
     padding: 32px 0 48px;
   }
